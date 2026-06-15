@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>02b — System Architecture (Build Thread) — System Architecture</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1f6feb;
+    --accent-soft: #dbeafe;
+    --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header.doc-header {
+    padding: 28px 36px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  header.doc-header h1 { margin: 0; font-size: 26px; }
+  header.doc-header .meta { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  header.doc-header .meta strong { color: var(--ink-2); }
+
+  nav.tabs {
+    display: flex;
+    gap: 2px;
+    padding: 0 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.tabs button {
+    border: 0;
+    background: transparent;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  main {
+    padding: 28px 36px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  section.tab-panel { display: none; }
+  section.tab-panel.active { display: block; }
+
+  h2 { font-size: 20px; margin-top: 0; margin-bottom: 14px; }
+  h3 { font-size: 16px; margin-top: 24px; color: var(--ink-2); }
+  h4 { font-size: 14px; margin-top: 18px; color: var(--ink-2); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13.5px;
+    background: var(--panel);
+  }
+  th, td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; font-weight: 600; }
+
+  code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #b91c1c;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; padding: 0; color: inherit; }
+
+  blockquote {
+    border-left: 3px solid var(--border);
+    margin: 10px 0;
+    padding: 6px 14px;
+    color: var(--muted);
+    background: #f8fafc;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+
+  /* Box-and-arrow architecture diagram */
+  .arch-diagram {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .arch-diagram svg { display: block; max-width: 100%; height: auto; }
+  .arch-box {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .arch-box-ext {
+    fill: #fef3c7;
+    stroke: #d97706;
+  }
+  .arch-box-store {
+    fill: #dcfce7;
+    stroke: #16a34a;
+  }
+  .arch-box-text {
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    fill: var(--ink);
+  }
+  .arch-arrow {
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+    fill: none;
+    marker-end: url(#arrow);
+  }
+  .arch-arrow-async {
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 5 4;
+    marker-end: url(#arrow);
+  }
+
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .badge.ok    { background: #dcfce7; color: #166534; }
+  .badge.warn  { background: #fef3c7; color: #92400e; }
+  .badge.open  { background: #fee2e2; color: #991b1b; }
+
+  footer.doc-footer {
+    padding: 20px 36px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <h1>02b — System Architecture (Build Thread)</h1>
+  <div class="meta">
+    <strong>Project:</strong>  ·
+    <strong>ID:</strong>  ·
+    <strong>Phase:</strong> 02b · System Architecture ·
+    <strong>Status:</strong> draft ·
+    <strong>Last updated:</strong> 2026-06-09 17:57 UTC
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <!-- buttons injected by JS -->
+</nav>
+
+<main>
+<section class="tab-panel active" id="tab-0" data-title="Overview"><div class='panel'><h2>1. Overview &amp; objectives</h2><p><code>ai-hunt</code> is a small, login-gated personalized recommendation web app. The architecture optimizes for: (1) shipping a v1 fast on free / cheap hosting tiers, (2) a transparent recommendation engine that runs in well under 600ms p95 without ML infrastructure, (3) a clean separation between the catalog (mostly read-only, editorially curated) and user state (writable, auth-gated). It deliberately does <strong>not</strong> optimize for: high write throughput, multi-region availability, or vendor self-service. Auth is mandatory at the front door (CR-001) — login is the first non-public route, every recommendation/profile/bookmark/review/assistant endpoint requires a session.</p></div></section>
+<section class="tab-panel" id="tab-1" data-title="Tech stack"><div class='panel'><h2>2. Tech stack</h2><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Choice</th>
+<th>Why</th>
+<th>Alternatives considered</th>
+<th>Why rejected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>Next.js 14 (App Router) + Tailwind + shadcn/ui</td>
+<td>Spec-mandated; server-rendered routing fits the auth-gated topology; shadcn keeps the UI premium without a design system project</td>
+<td>Remix; SvelteKit; pure React + Vite</td>
+<td>Less ecosystem alignment with Clerk + Vercel; team familiarity with Next.js wins</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>FastAPI (Python 3.11)</td>
+<td>Spec-allowed; great for the small relational + LLM-orchestration shape of this system; async support; pydantic schemas mirror frontend types</td>
+<td>Node.js (Express / Hono); Go (chi)</td>
+<td>Python AI ecosystem is closer to LLM SDKs; Pydantic + SQLAlchemy combo is hard to beat at this scale</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Postgres 15 (Supabase managed)</td>
+<td>Single store covers users, profiles, tools, reviews, bookmarks; Supabase free tier; row-level security available later if needed</td>
+<td>MongoDB; SQLite</td>
+<td>Relational shape is right; SQLite doesn't scale to a hosted multi-instance backend</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis (Upstash free tier)</td>
+<td>Used for: assistant rate limiting, $-cap circuit breaker counter, recommendation cache (per-user TTL 5min)</td>
+<td>In-process LRU only; Memcached</td>
+<td>Need cross-instance state for circuit breaker; Upstash REST API is free at v1 traffic</td>
+</tr>
+<tr>
+<td>Queue / pub-sub</td>
+<td>None at v1</td>
+<td>Trust-score signal ingestion is post-launch (FU-7); current flows are all sync request/response</td>
+<td>Cloud Tasks; SQS; Celery</td>
+<td>Adding a queue without a job to run would be over-engineering</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>Clerk (managed)</td>
+<td>Handles magic-link + Google + GitHub OAuth out of the box; &lt;1 day to integrate with Next.js; free up to 10k MAU; resolves AUTH-01</td>
+<td>Auth0 (more expensive, fewer Next.js niceties); Supabase Auth (tighter DB integration but more setup); Firebase (decoupled from our DB vendor)</td>
+<td>Clerk wins on time-to-MVP; we mirror <code>user_id</code> into Postgres so we're not vendor-locked</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Typesense (self-hosted on Render)</td>
+<td>Sub-50ms typeahead; free; single binary; OSS; resolves SEARCH-01</td>
+<td>Algolia (paid; faster, but free tier won't last); Postgres FTS only (loses fuzzy &amp; typeahead snappiness)</td>
+<td>Algolia overkill at v1 traffic; Postgres FTS shippable but degrades the "smart filters" UX</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Anthropic Claude (primary), OpenAI (fallback), Gemini (secondary fallback)</td>
+<td>Spec-mandated triple; Claude leads on long-context catalog reasoning, OpenAI is cheapest fallback</td>
+<td>Single-provider</td>
+<td>Vendor outage resilience is in §11 risk model</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Vercel (frontend) + Render (backend + Typesense) + Supabase (Postgres) + Upstash (Redis)</td>
+<td>Cheapest credible split; each vendor's free / hobby tier covers v1; resolves COST-01-adjacent infra spend</td>
+<td>Fly.io single-vendor; Vercel-only with serverless functions</td>
+<td>Fly is fine but adds ops surface; Vercel-only couples backend lifetime to Next.js lifetime</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Vercel Analytics (frontend) + Sentry (errors, both ends) + structured stdout logs on Render</td>
+<td>NFR-13 baseline; Sentry free tier covers v1</td>
+<td>Datadog; New Relic</td>
+<td>Cost; not justified at v1 traffic</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>GitHub Actions (lint + test + typecheck) → Vercel auto-deploy on <code>main</code> (frontend), Render auto-deploy on <code>main</code> (backend)</td>
+<td>Zero-vendor, free tier, matches the hosting choices</td>
+<td>CircleCI; GitLab CI</td>
+<td>GitHub Actions is the path of least resistance</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="tab-panel" id="tab-2" data-title="System topology"><div class="arch-diagram"><svg viewBox="0 0 708 474" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs><rect class="arch-box" x="24" y="24" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="114" y="48" text-anchor="middle" font-weight="600">Browser (Next.js client)</text><text class="arch-box-text" x="114" y="68" text-anchor="middle" fill="#64748b" font-size="11">C-1 · client</text><rect class="arch-box" x="264" y="24" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="354" y="48" text-anchor="middle" font-weight="600">Next.js server (Vercel)</text><text class="arch-box-text" x="354" y="68" text-anchor="middle" fill="#64748b" font-size="11">C-2 · service</text><rect class="arch-box" x="504" y="24" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="594" y="48" text-anchor="middle" font-weight="600">FastAPI backend (Render)</text><text class="arch-box-text" x="594" y="68" text-anchor="middle" fill="#64748b" font-size="11">C-3 · service</text><rect class="arch-box arch-box-store" x="24" y="138" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="114" y="162" text-anchor="middle" font-weight="600">Postgres (Supabase)</text><text class="arch-box-text" x="114" y="182" text-anchor="middle" fill="#64748b" font-size="11">C-4 · store</text><rect class="arch-box arch-box-store" x="264" y="138" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="354" y="162" text-anchor="middle" font-weight="600">Redis (Upstash)</text><text class="arch-box-text" x="354" y="182" text-anchor="middle" fill="#64748b" font-size="11">C-5 · store</text><rect class="arch-box" x="504" y="138" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="594" y="162" text-anchor="middle" font-weight="600">Typesense (Render)</text><text class="arch-box-text" x="594" y="182" text-anchor="middle" fill="#64748b" font-size="11">C-6 · service</text><rect class="arch-box arch-box-ext" x="24" y="252" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="114" y="276" text-anchor="middle" font-weight="600">Clerk (external)</text><text class="arch-box-text" x="114" y="296" text-anchor="middle" fill="#64748b" font-size="11">C-7 · external</text><rect class="arch-box arch-box-ext" x="264" y="252" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="354" y="276" text-anchor="middle" font-weight="600">Anthropic Claude API</text><text class="arch-box-text" x="354" y="296" text-anchor="middle" fill="#64748b" font-size="11">C-8 · external</text><rect class="arch-box arch-box-ext" x="504" y="252" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="594" y="276" text-anchor="middle" font-weight="600">OpenAI API</text><text class="arch-box-text" x="594" y="296" text-anchor="middle" fill="#64748b" font-size="11">C-9 · external</text><rect class="arch-box arch-box-ext" x="24" y="366" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="114" y="390" text-anchor="middle" font-weight="600">Gemini API</text><text class="arch-box-text" x="114" y="410" text-anchor="middle" fill="#64748b" font-size="11">C-10 · external</text><rect class="arch-box" x="264" y="366" width="180" height="64" rx="6" ry="6"/><text class="arch-box-text" x="354" y="390" text-anchor="middle" font-weight="600">Catalog seed (`data/tools.json`, `data/taxonomy.json`)</text><text class="arch-box-text" x="354" y="410" text-anchor="middle" fill="#64748b" font-size="11">C-11 · lib</text><line class="arch-arrow" x1="114" y1="56" x2="354" y2="56"/><text x="234" y="52" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow" x1="114" y1="56" x2="114" y2="284"/><text x="114" y="166" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow" x1="354" y1="56" x2="114" y2="284"/><text x="234" y="166" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow" x1="354" y1="56" x2="594" y2="56"/><text x="474" y="52" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow" x1="594" y1="56" x2="114" y2="284"/><text x="354" y="166" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow" x1="594" y1="56" x2="114" y2="170"/><text x="354" y="109" text-anchor="middle" font-size="10" fill="#475569">TCP/SSL (psycopg)</text><line class="arch-arrow" x1="594" y1="56" x2="354" y2="170"/><text x="474" y="109" text-anchor="middle" font-size="10" fill="#475569">HTTPS (Upstash REST)</text><line class="arch-arrow" x1="594" y1="56" x2="594" y2="170"/><text x="594" y="109" text-anchor="middle" font-size="10" fill="#475569">HTTPS</text><line class="arch-arrow-async" x1="114" y1="284" x2="594" y2="56"/><text x="354" y="166" text-anchor="middle" font-size="10" fill="#475569">HTTPS webhook</text><line class="arch-arrow" x1="354" y1="398" x2="114" y2="170"/><text x="234" y="280" text-anchor="middle" font-size="10" fill="#475569">One-shot job</text></svg></div><div class='panel'><h2>3. System architecture (logical topology)</h2><p><strong>Diagram type:</strong> <code>flow</code></p>
+<p>The system has three runtime tiers (browser, edge/frontend, backend services) and two persistent data stores (Postgres, Redis). External integrations are the auth provider (Clerk), three LLM APIs (Anthropic, OpenAI, Gemini), and the search index (Typesense, which we self-host but treat as a separate service for testing and isolation).</p>
+<h3 id="3a-components">3a. Components</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Component</th>
+<th>Type</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>Browser (Next.js client)</td>
+<td>client</td>
+<td>Renders SSR + client-rendered pages; calls our API; embeds Clerk's <code>&lt;SignIn&gt;</code> widget on <code>/login</code></td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>Next.js server (Vercel)</td>
+<td>service</td>
+<td>SSR; auth middleware (Clerk SDK verifies session, gates protected routes per BR-11); BFF for the FastAPI backend</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>FastAPI backend (Render)</td>
+<td>service</td>
+<td>All business logic — onboarding writes, recommendations, comparison, collections, news, reviews, bookmarks, assistant orchestration</td>
+</tr>
+<tr>
+<td>C-4</td>
+<td>Postgres (Supabase)</td>
+<td>store</td>
+<td>Source of truth for users, profiles, tools, taxonomy, reviews, bookmarks, news_items, audit_log</td>
+</tr>
+<tr>
+<td>C-5</td>
+<td>Redis (Upstash)</td>
+<td>store</td>
+<td>Assistant rate-limit counters; LLM $-cap circuit breaker; recommendation cache (per-user, TTL 5min)</td>
+</tr>
+<tr>
+<td>C-6</td>
+<td>Typesense (Render)</td>
+<td>service</td>
+<td>Search index for tools (typeahead, fuzzy, filters); fed by a sync job after seed</td>
+</tr>
+<tr>
+<td>C-7</td>
+<td>Clerk (external)</td>
+<td>external</td>
+<td>Auth provider; manages sign-up, sign-in, sessions; webhook fires <code>user.created</code> to C-3</td>
+</tr>
+<tr>
+<td>C-8</td>
+<td>Anthropic Claude API</td>
+<td>external</td>
+<td>Primary LLM for FR-12 assistant</td>
+</tr>
+<tr>
+<td>C-9</td>
+<td>OpenAI API</td>
+<td>external</td>
+<td>Fallback LLM</td>
+</tr>
+<tr>
+<td>C-10</td>
+<td>Gemini API</td>
+<td>external</td>
+<td>Secondary fallback LLM</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>Catalog seed (<code>data/tools.json</code>, <code>data/taxonomy.json</code>)</td>
+<td>lib</td>
+<td>Editorial source of truth; seeded into Postgres on each deploy via a one-shot job</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3b-connections">3b. Connections</h3>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Protocol</th>
+<th>Direction</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>C-2</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>Page load + client API calls</td>
+</tr>
+<tr>
+<td>C-1</td>
+<td>C-7</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>Clerk widget on <code>/login</code> (OAuth + magic-link)</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>C-7</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>Verify Clerk session JWT in middleware</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>C-3</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>BFF passthrough — forward <code>Authorization: Bearer &lt;jwt&gt;</code> to FastAPI</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>C-7</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>JWT verification on every authenticated request</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>C-4</td>
+<td>TCP/SSL (psycopg)</td>
+<td>sync</td>
+<td>All persistent reads/writes</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>C-5</td>
+<td>HTTPS (Upstash REST)</td>
+<td>sync</td>
+<td>Rate-limit increments, circuit breaker check, cache get/set</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>C-6</td>
+<td>HTTPS</td>
+<td>sync</td>
+<td>Search queries; periodic catalog re-sync</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>C-8/C-9/C-10</td>
+<td>HTTPS (streaming)</td>
+<td>sync</td>
+<td>LLM completions; SSE streamed back through C-2 to C-1</td>
+</tr>
+<tr>
+<td>C-7</td>
+<td>C-3</td>
+<td>HTTPS webhook</td>
+<td>async</td>
+<td><code>user.created</code> event mirrors the user_id into Postgres</td>
+</tr>
+<tr>
+<td>C-11</td>
+<td>C-4</td>
+<td>One-shot job</td>
+<td>manual / on-deploy</td>
+<td>Seeds tools + taxonomy on each deploy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-per-component-rationale">3.5. Per-component rationale</h3>
+<table>
+<thead>
+<tr>
+<th>Component ID</th>
+<th>Why this is a distinct component</th>
+<th>Failure mode if it didn't exist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-2 (Next.js server)</td>
+<td>Acts as the auth gate (middleware) and BFF; keeps the FastAPI backend free of UI concerns and lets us deploy frontend changes independently.</td>
+<td>Either we'd push auth verification into the browser (insecure) or merge UI + business logic into one service (slow CI, coupled deploys).</td>
+</tr>
+<tr>
+<td>C-3 (FastAPI backend)</td>
+<td>Centralizes business logic and LLM orchestration; lets us swap the frontend without re-implementing the recommender.</td>
+<td>Forced to put scoring logic in Next.js Route Handlers — couples our recommender to vendor lock-in (Vercel).</td>
+</tr>
+<tr>
+<td>C-5 (Redis)</td>
+<td>Cross-instance state for rate-limiting and the $-cap circuit breaker.</td>
+<td>Per-instance counters drift; circuit breaker can't enforce a true daily budget.</td>
+</tr>
+<tr>
+<td>C-6 (Typesense)</td>
+<td>Separate service for typeahead / fuzzy search; independent scaling and zero query-impact on Postgres.</td>
+<td>Search latency would spike Postgres CPU during traffic bursts, hurting recommendation latency (NFR-2).</td>
+</tr>
+<tr>
+<td>C-7 (Clerk)</td>
+<td>Outsources the riskiest, most-regulated surface (auth) to a specialist.</td>
+<td>We'd be implementing magic-link, OAuth, session rotation, and account recovery ourselves — months of work, more attack surface.</td>
+</tr>
+<tr>
+<td>C-11 (Catalog seed JSON)</td>
+<td>Editorial changes ship via PR review, not DB migrations; readable in Git.</td>
+<td>Every catalog edit needs a migration or admin UI; v1 doesn't justify either.</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="tab-panel" id="tab-3" data-title="Service boundaries"><div class='panel'><h2>4. Service boundaries</h2><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Owns these capabilities</th>
+<th>Why this is a separate service (not a module)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next.js (Vercel)</td>
+<td>UI rendering, auth middleware, BFF forwarding</td>
+<td>Different deploy cadence from the backend; CDN-fronted; auth verification needs to happen at the edge</td>
+</tr>
+<tr>
+<td>FastAPI (Render)</td>
+<td>Onboarding, profiles, recommender, catalog read API, reviews, bookmarks, news, assistant orchestration</td>
+<td>Single backend service is appropriate at v1 — splitting now would be premature; we'll watch for hot modules and split if needed</td>
+</tr>
+<tr>
+<td>Typesense (Render)</td>
+<td>Search index</td>
+<td>Independent scaling; isolation of query CPU; separate ops surface (re-index without redeploying API)</td>
+</tr>
+<tr>
+<td>Postgres (Supabase)</td>
+<td>Persistent state</td>
+<td>Single database is fine at v1; no shard/replica until traffic warrants</td>
+</tr>
+<tr>
+<td>Redis (Upstash)</td>
+<td>Rate-limit counters; circuit breaker; cache</td>
+<td>Cross-instance ephemeral state</td>
+</tr>
+</tbody>
+</table>
+<p>We deliberately do <strong>not</strong> split the FastAPI backend into per-feature microservices (e.g., separate "reviews-service" or "assistant-service"). At v1 traffic the operational tax is not worth it; the modular boundaries inside the codebase (<code>/recommender</code>, <code>/assistant</code>, <code>/reviews</code>, <code>/profiles</code>, <code>/auth</code>) are sufficient and let us extract a service later if any one becomes the bottleneck.</p></div></section>
+<section class="tab-panel" id="tab-4" data-title="Data flows"><div class='panel'><h2>5. Data flows (with example flows)</h2><h3 id="5a-flow-first-time-login-onboarding-dashboard">5a. Flow: First-time login → onboarding → dashboard</h3>
+<ol>
+<li>User opens <code>/</code>, clicks "Get started" → browser navigates to <code>/login</code>.</li>
+<li>Next.js renders the page with Clerk's <code>&lt;SignIn&gt;</code> widget. User picks Google OAuth.</li>
+<li>Clerk completes OAuth, sets a session cookie on our domain, redirects to <code>/onboarding</code>.</li>
+<li>Next.js middleware reads the Clerk session, verifies it. Calls FastAPI <code>GET /api/profiles/me</code> with the Clerk JWT.</li>
+<li>FastAPI verifies the JWT against Clerk's JWKS, looks up <code>users.user_id</code>. If not found, creates the row (the Clerk webhook may have already done this — idempotent).</li>
+<li><code>/api/profiles/me</code> returns 404 (no profile yet). Next.js renders <code>/onboarding/step-1</code>.</li>
+<li>User picks Department → Role → Tasks → Priorities. Each step PATCHes <code>/api/profiles/me</code> with partial state. Final step posts complete profile.</li>
+<li>FastAPI writes the <code>profiles</code> row. Returns the freshly computed top-6 recommendations.</li>
+<li>Next.js routes the user to <code>/dashboard</code>. Dashboard SSR calls <code>/api/recommendations?limit=6</code> — FastAPI hits the per-user cache in Redis (cold first time), runs the scoring formula over <code>tools</code> rows that have any role overlap, drops sub-0.15 scores, returns 6 with rationale strings.</li>
+</ol>
+<h3 id="5b-flow-returning-user-dashboard">5b. Flow: Returning user → dashboard</h3>
+<ol>
+<li>User opens <code>/dashboard</code> directly. Clerk session is still valid.</li>
+<li>Next.js middleware passes; SSR call to FastAPI <code>/api/recommendations?limit=6</code>.</li>
+<li>FastAPI checks Redis: cache hit (TTL 5min) → return cached scored list. Cache miss → recompute (sub-100ms), set in Redis, return.</li>
+</ol>
+<h3 id="5c-flow-ai-assistant-question">5c. Flow: AI assistant question</h3>
+<ol>
+<li>User opens the assistant panel anywhere in the app, types "Which AI is best for sprint planning?".</li>
+<li>Frontend opens an SSE connection to <code>POST /api/assistant</code>.</li>
+<li>FastAPI:
+   - Verifies session.
+   - Increments per-user rate-limit counter in Redis (NFR-7). If over limit, return 429 immediately.
+   - Checks the daily LLM $-cap counter in Redis (NFR-14). If tripped, return a graceful fallback (top-3 deterministic recommender results + "AI assistant resting until tomorrow").
+   - Calls Anthropic Claude with a system prompt that includes the user's Profile + the catalog summary. On exception, falls back to OpenAI, then Gemini.
+   - Streams tokens back via SSE; in parallel, increments the daily $-counter by an estimated cost-per-token.</li>
+<li>Frontend renders the streamed response with mentions linked to <code>/tools/{slug}</code>.</li>
+</ol>
+<h3 id="5d-flow-search-typeahead">5d. Flow: Search typeahead</h3>
+<ol>
+<li>User types in the global search bar.</li>
+<li>Frontend debounces (150ms), calls <code>GET /api/search?q=&lt;query&gt;</code> (auth-gated).</li>
+<li>FastAPI proxies to Typesense <code>/collections/tools/documents/search</code> with the query + filters (free/paid, category, score thresholds).</li>
+<li>Typesense returns ranked hits in &lt;50ms; FastAPI maps to the slim DTO and returns. Frontend renders inline suggestions.</li>
+</ol></div></section>
+<section class="tab-panel" id="tab-5" data-title="Database"><div class='panel'><h2>6. Database design (high-level)</h2><ul>
+<li><strong>Primary store:</strong> Postgres 15 (Supabase managed)</li>
+<li><strong>Secondary stores / caches:</strong> Redis (Upstash) for rate counters, $-cap, recommendation cache</li>
+<li><strong>Read replicas / analytics:</strong> None at v1 (Supabase free tier doesn't include read replicas; not needed at our scale)</li>
+</ul>
+<h3 id="6a-entities-relationships">6a. Entities &amp; relationships</h3>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Owner service</th>
+<th>Key fields</th>
+<th>Relationships</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>FastAPI</td>
+<td><code>user_id</code> (PK, mirrors Clerk ID), <code>email</code>, <code>created_at</code>, <code>deleted_at</code> (nullable, GDPR)</td>
+<td>1–0..1 with <code>profiles</code>; 1–N with <code>bookmarks</code>, <code>reviews</code>, <code>assistant_sessions</code></td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>FastAPI</td>
+<td><code>user_id</code> (PK/FK), <code>department</code>, <code>role</code>, <code>tasks</code> (text[]), <code>priorities</code> (text[]), <code>updated_at</code></td>
+<td>1–1 with <code>users</code></td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>FastAPI (seeded from <code>data/tools.json</code>)</td>
+<td><code>slug</code> (PK), <code>name</code>, <code>category</code>, <code>description</code>, <code>pros[]</code>, <code>cons[]</code>, <code>pricing</code> (jsonb), <code>free_tier</code> (bool), <code>roles[]</code>, <code>tasks[]</code>, <code>priorities[]</code>, <code>score_trust</code> (int 0–100), <code>score_productivity</code>, <code>score_ease</code>, <code>alternatives[]</code> (slug refs), <code>website_url</code>, <code>updated_at</code></td>
+<td>N–N with <code>roles</code>, <code>tasks</code>; 1–N with <code>reviews</code>, <code>bookmarks</code></td>
+</tr>
+<tr>
+<td><code>taxonomy</code></td>
+<td>FastAPI (seeded)</td>
+<td><code>kind</code> (department/role/task/priority), <code>key</code>, <code>label</code>, <code>parent_key</code> (nullable, for role→department)</td>
+<td>self-referential</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td>FastAPI</td>
+<td><code>id</code> (PK), <code>user_id</code> (FK), <code>tool_slug</code> (FK), <code>stars</code> (1–5), <code>text</code>, <code>productivity_gain_hours</code> (nullable), <code>created_at</code>, <code>hidden</code> (bool, moderation)</td>
+<td>N–1 with <code>users</code>, <code>tools</code></td>
+</tr>
+<tr>
+<td><code>bookmarks</code></td>
+<td>FastAPI</td>
+<td><code>user_id</code> (FK), <code>tool_slug</code> (FK), <code>created_at</code></td>
+<td>composite PK</td>
+</tr>
+<tr>
+<td><code>news_items</code></td>
+<td>FastAPI (seeded; later via cron)</td>
+<td><code>id</code> (PK), <code>title</code>, <code>summary</code>, <code>launched_date</code>, <code>source_url</code>, <code>useful_label</code> (bool), <code>created_at</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>assistant_sessions</code></td>
+<td>FastAPI</td>
+<td><code>id</code> (PK), <code>user_id</code> (FK), <code>created_at</code>, <code>last_message_at</code>, <code>total_tokens</code></td>
+<td>1–N with <code>assistant_messages</code></td>
+</tr>
+<tr>
+<td><code>assistant_messages</code></td>
+<td>FastAPI</td>
+<td><code>id</code> (PK), <code>session_id</code> (FK), <code>role</code> (user/assistant/system), <code>content</code>, <code>tokens</code>, <code>created_at</code></td>
+<td>N–1 with <code>assistant_sessions</code></td>
+</tr>
+<tr>
+<td><code>audit_log</code></td>
+<td>FastAPI</td>
+<td><code>id</code> (PK), <code>user_id</code> (FK, nullable), <code>event</code> (login/profile_update/account_delete/...), <code>meta</code> (jsonb), <code>created_at</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6b-indexes-partitioning">6b. Indexes / partitioning</h3>
+<ul>
+<li><code>tools</code> GIN indexes on <code>roles</code>, <code>tasks</code>, <code>priorities</code> array columns (drives the recommender pre-filter).</li>
+<li><code>tools</code> btree on <code>(score_trust DESC)</code> for collection sorts.</li>
+<li><code>reviews</code> btree on <code>(tool_slug, created_at DESC)</code>.</li>
+<li><code>bookmarks</code> PK already covers lookups.</li>
+<li><code>assistant_messages</code> btree on <code>(session_id, created_at)</code>.</li>
+<li>No partitioning at v1 — table sizes well under the threshold.</li>
+</ul>
+<h3 id="6c-retention-archival">6c. Retention / archival</h3>
+<ul>
+<li><code>assistant_messages</code> retained 90 days, then deleted by a daily job.</li>
+<li><code>audit_log</code> retained 365 days.</li>
+<li><code>users.deleted_at</code> set on account deletion; a daily job hard-deletes rows older than 30 days from <code>users</code> and cascades.</li>
+</ul></div></section>
+<section class="tab-panel" id="tab-6" data-title="Hosting"><div class='panel'><h2>7. Hosting &amp; infrastructure</h2><ul>
+<li><strong>Cloud provider:</strong> Multi-vendor (Vercel + Render + Supabase + Upstash + Clerk) — see Tech stack.</li>
+<li><strong>Region(s):</strong> US-East-1 / IAD (Render, Supabase, Upstash all default there). Vercel edge is global. Single region at v1.</li>
+<li><strong>Compute:</strong> Vercel serverless (frontend); Render web service (FastAPI, single Standard plan instance to start, autoscaling off); Render private service (Typesense, single instance, persistent disk).</li>
+<li><strong>Storage:</strong> Supabase Postgres (free tier 500MB at v1; upgrade to $25/mo Pro before public launch).</li>
+<li><strong>Edge / CDN:</strong> Vercel's built-in edge cache for static assets. No CDN in front of the API.</li>
+<li><strong>Networking:</strong> All public HTTPS. No VPC at v1. Render private services aren't public.</li>
+<li><strong>Environments:</strong> <code>dev</code> (local), <code>staging</code> (Vercel preview deploys + Render preview env), <code>prod</code> (Vercel prod + Render prod, Supabase prod project, Upstash prod DB, Clerk prod tenant).</li>
+<li><strong>Per-env config strategy:</strong> Env vars in each vendor's dashboard. Secrets never committed.</li>
+</ul>
+<h3 id="7a-hosting-topology">7a. Hosting topology</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Where it runs</th>
+<th>Scaling strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-2 Next.js</td>
+<td>Vercel</td>
+<td>Auto-scaling serverless</td>
+</tr>
+<tr>
+<td>C-3 FastAPI</td>
+<td>Render Standard ($7/mo)</td>
+<td>Vertical scale at v1; horizontal when CPU &gt; 70% sustained</td>
+</tr>
+<tr>
+<td>C-4 Postgres</td>
+<td>Supabase free → Pro</td>
+<td>Vertical only at v1</td>
+</tr>
+<tr>
+<td>C-5 Redis</td>
+<td>Upstash REST (serverless)</td>
+<td>Auto</td>
+</tr>
+<tr>
+<td>C-6 Typesense</td>
+<td>Render with persistent disk</td>
+<td>Vertical; rebuilds index from Postgres on disk loss</td>
+</tr>
+<tr>
+<td>C-7 Clerk</td>
+<td>Clerk's infra</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>C-8/9/10 LLMs</td>
+<td>Vendor</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="tab-panel" id="tab-7" data-title="Auth &amp; security"><div class='panel'><h2>8. Auth &amp; security</h2><ul>
+<li><strong>AuthN:</strong> Clerk-managed. The user authenticates via Clerk's hosted widgets (OAuth + magic-link). Clerk issues a session cookie on our domain and a JWT for API calls. Our Next.js middleware (<code>@clerk/nextjs</code>) reads the cookie. The FastAPI backend verifies the JWT against Clerk's published JWKS on every request.</li>
+<li><strong>AuthZ:</strong> Per BR-11 — only <code>/</code>, <code>/login</code>, <code>/about</code>, <code>/privacy</code>, <code>/terms</code> are public. All other routes require a valid session. There's a single role at v1 (regular user); future admin routes will gate on a Clerk metadata flag.</li>
+<li><strong>Secrets management:</strong> Each vendor's dashboard (Vercel env vars, Render env vars, Supabase project secrets, Clerk dashboard, Upstash dashboard). Local development uses <code>.env.local</code> files (gitignored) with <code>.env.example</code> checked in.</li>
+<li><strong>PII handling:</strong> Email is the only PII collected directly (via Clerk). Profile data (department/role/tasks/priorities) is low-sensitivity. All persisted in Postgres at rest (Supabase encrypts at rest by default), TLS in transit. Account deletion endpoint cascades through every user-owned table.</li>
+<li><strong>Threat model summary:</strong> OWASP Top 10 baseline. Specific mitigations: (1) CSRF — Clerk + SameSite=Lax cookies; (2) XSS — Next.js + React escaping by default, CSP header; (3) SQLi — SQLAlchemy parameterized queries; (4) IDOR — every endpoint scopes by <code>user_id</code> from the JWT, not from request input; (5) brute force on login — Clerk's built-in throttling + our own 5/min/IP per NFR-15; (6) LLM prompt injection — system prompt locks the assistant to "tool recommendation" scope and refuses other instructions.</li>
+</ul></div></section>
+<section class="tab-panel" id="tab-8" data-title="Observability"><div class='panel'><h2>9. Observability &amp; ops</h2><ul>
+<li><strong>Logs:</strong> Structured JSON to stdout from FastAPI (Render captures + 7-day retention on free tier; ship to a log aggregator post-launch).</li>
+<li><strong>Metrics:</strong> Vercel Analytics for frontend RUM. Backend exposes <code>/healthz</code> and <code>/metrics</code> (basic counters: request_count, request_latency_ms, recommender_runs, assistant_calls, $-spent_today).</li>
+<li><strong>Traces:</strong> None at v1.</li>
+<li><strong>Alerting:</strong> Sentry for errors (free tier). Render's built-in service-down alerts. Upstash dashboard alarms on Redis quota.</li>
+<li><strong>On-call:</strong> Cowork 3P (solo founder).</li>
+</ul></div></section>
+<section class="tab-panel" id="tab-9" data-title="Migrations"><div class='panel'><h2>10. Migrations &amp; versioning</h2><ul>
+<li><strong>DB migration tooling:</strong> Alembic (SQLAlchemy native). Migrations checked into the backend repo under <code>code/backend/migrations/</code>.</li>
+<li><strong>API versioning strategy:</strong> Path-prefixed (<code>/api/v1/...</code>). v2 endpoints can be added side-by-side. We will not break v1 within a major release.</li>
+<li><strong>Backwards compatibility policy:</strong> Catalog schema (<code>tools.json</code>, <code>taxonomy.json</code>) is additive within v1 — no key removed without a deprecation note in the BRS Future-updates backlog.</li>
+</ul></div></section>
+<section class="tab-panel" id="tab-10" data-title="Backup &amp; DR"><div class='panel'><h2>11. Backup, retention, DR</h2><ul>
+<li><strong>Backups:</strong> Supabase daily PITR backups (free tier 7 days, Pro 14). Catalog seeds are in Git (auto-restorable). Typesense rebuilds from Postgres on disk loss (no separate backup needed).</li>
+<li><strong>RTO / RPO targets:</strong> RTO 4h, RPO 24h at v1. Aligns with NFR-5 (99.5% monthly uptime).</li>
+<li><strong>DR plan:</strong> If Supabase region down — read-only mode (cached recommendations) until restore. If Render down — Vercel renders a static "back shortly" page. If Clerk down — we cannot accept new logins; existing sessions still valid for their TTL.</li>
+</ul></div></section>
+<section class="tab-panel" id="tab-11" data-title="Open items"><div class='panel'><h2>12. Open items</h2><ul>
+<li>[ ] <strong>CONTENT-MOD-01</strong> — Manual review queue for community reviews (BR-9 auto-rejects spam patterns; we still need a UI to surface borderline reviews). → 04a Design</li>
+<li>[ ] <strong>OBS-01</strong> — Log aggregator selection post-launch (Better Stack vs. Axiom). → Post-launch</li>
+<li>[ ] <strong>CACHE-INVAL-01</strong> — When tools.json changes, all recommendation caches in Redis must flush. Design: version the cache keys with a deploy-id. → Implementation detail in Phase 5</li>
+</ul></div></section>
+</main>
+
+<footer class="doc-footer">
+  Generated by <code>render_architecture_html.py</code> from <code>02b_architecture.md</code>.
+  The canonical source remains the Markdown — this HTML is a human-readable render.
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('tabs');
+    var panels = document.querySelectorAll('section.tab-panel');
+    panels.forEach(function (p, i) {
+      var btn = document.createElement('button');
+      btn.textContent = p.dataset.title;
+      btn.dataset.target = p.id;
+      if (i === 0) { btn.classList.add('active'); p.classList.add('active'); }
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('nav.tabs button').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('section.tab-panel').forEach(function (s) { s.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+      nav.appendChild(btn);
+    });
+  })();
+</script>
+</body>
+</html>

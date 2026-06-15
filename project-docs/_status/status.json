@@ -1,0 +1,201 @@
+{
+  "schema_version": "0.4",
+  "plugin_version": "0.4.0",
+  "project_version": "v1",
+  "prior_versions": [],
+  "imported_kb_paths": [],
+  "project": {
+    "name": "Which AI Tool Is Actually Worth Using For My Work?",
+    "id": "ai-hunt",
+    "type": "greenfield",
+    "lead": "Cowork 3P",
+    "objective": "Help users find AI tools genuinely worth using for their actual role and tasks, not generic directory results.",
+    "created_at": "2026-06-09T16:59:26Z"
+  },
+  "current_phase": [
+    "05_development"
+  ],
+  "phases": {
+    "00_kb": {
+      "status": "frozen",
+      "started_at": "2026-06-09T17:10:27Z",
+      "frozen_at": "2026-06-11T08:42:46Z",
+      "duration_minutes": 2372,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/00_kb.md",
+      "artifact_human": null
+    },
+    "01_brs": {
+      "status": "frozen",
+      "started_at": "2026-06-09T17:29:59Z",
+      "frozen_at": "2026-06-11T08:42:51Z",
+      "duration_minutes": 2352,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/01_brs.md",
+      "artifact_human": "project-docs/_readable/01_brs.pdf"
+    },
+    "02a_screens": {
+      "status": "frozen",
+      "started_at": "2026-06-09T18:05:07Z",
+      "frozen_at": "2026-06-11T08:42:55Z",
+      "duration_minutes": 2317,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/02a_screens.md",
+      "artifact_human": "project-docs/_readable/02a_screens.pdf"
+    },
+    "02b_architecture": {
+      "status": "frozen",
+      "started_at": "2026-06-09T17:51:30Z",
+      "frozen_at": "2026-06-09T17:57:36Z",
+      "duration_minutes": 6,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/02b_architecture.md",
+      "artifact_human": "project-docs/_readable/02b_architecture.html"
+    },
+    "03a_designer_prompts": {
+      "status": "frozen",
+      "started_at": "2026-06-09T18:07:18Z",
+      "frozen_at": "2026-06-11T08:44:03Z",
+      "duration_minutes": 2316,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/03a_designer_prompts.md",
+      "artifact_human": null
+    },
+    "03b_test_cases": {
+      "status": "frozen",
+      "started_at": "2026-06-09T18:31:05Z",
+      "frozen_at": "2026-06-09T18:36:33Z",
+      "duration_minutes": 5,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/03b_test_cases.md",
+      "artifact_human": "project-docs/_readable/03b_test_cases.xlsx"
+    },
+    "04a_design": {
+      "status": "frozen",
+      "started_at": "2026-06-11T08:44:58Z",
+      "frozen_at": "2026-06-11T11:01:31Z",
+      "duration_minutes": 136,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/04a_design.md",
+      "artifact_human": null
+    },
+    "04b_task_breakdown": {
+      "status": "frozen",
+      "started_at": "2026-06-09T18:36:39Z",
+      "frozen_at": "2026-06-11T11:03:53Z",
+      "duration_minutes": 2427,
+      "reviewer": "Cowork 3P",
+      "artifact_md": "project-docs/04b_task_breakdown.md",
+      "artifact_human": "project-docs/_readable/04b_task_breakdown.xlsx"
+    },
+    "05_development": {
+      "status": "in_progress",
+      "started_at": "2026-06-11T11:21:01Z",
+      "frozen_at": null,
+      "duration_minutes": null,
+      "reviewer": null,
+      "artifact_md": "05_development.md",
+      "artifact_human": null
+    },
+    "06_testing": {
+      "status": "not_started",
+      "started_at": null,
+      "frozen_at": null,
+      "duration_minutes": null,
+      "reviewer": null,
+      "artifact_md": null,
+      "artifact_human": null
+    },
+    "07_code_review": {
+      "status": "blocked",
+      "started_at": null,
+      "frozen_at": null,
+      "duration_minutes": null,
+      "reviewer": null,
+      "artifact_md": null,
+      "artifact_human": null,
+      "blocked_by": [
+        "06_testing"
+      ]
+    },
+    "08_release": {
+      "status": "blocked",
+      "started_at": null,
+      "frozen_at": null,
+      "duration_minutes": null,
+      "reviewer": null,
+      "artifact_md": null,
+      "artifact_human": null,
+      "blocked_by": [
+        "07_code_review"
+      ]
+    }
+  },
+  "fix_loop": {
+    "active": false,
+    "iterations": 0,
+    "open_fix_packets": [],
+    "resolved_fix_packets": []
+  },
+  "open_items": {
+    "count": 0,
+    "by_phase": {}
+  },
+  "thread_status": {
+    "design_thread": "frozen",
+    "build_thread": "frozen"
+  },
+  "themes": {},
+  "change_requests": {
+    "CR-001": {
+      "status": "closed",
+      "title": "Login required before onboarding (auth-first model)",
+      "type": "enhancement",
+      "source": "Stakeholder feedback after viewing dashboard 2026-06-09",
+      "owner": "Cowork 3P",
+      "scope": [
+        "00_kb",
+        "01_brs"
+      ],
+      "opened_at": "2026-06-09T17:42:11Z",
+      "scoped_at": "2026-06-09T17:42:45Z",
+      "closed_at": "2026-06-09T17:45:51Z",
+      "released_in": null,
+      "scope_expansions": []
+    },
+    "CR-002": {
+      "status": "closed",
+      "title": "Adopt 'AI Editorial' brand + mobile-first bottom-tab IA from Stitch designs",
+      "type": "enhancement",
+      "source": "Stakeholder uploaded Stitch design pack 2026-06-11",
+      "owner": "Cowork 3P",
+      "scope": [
+        "00_kb",
+        "01_brs",
+        "02a_screens",
+        "03a_designer_prompts"
+      ],
+      "opened_at": "2026-06-11T08:35:30Z",
+      "scoped_at": "2026-06-11T08:35:59Z",
+      "closed_at": "2026-06-11T08:44:58Z",
+      "released_in": null,
+      "scope_expansions": []
+    },
+    "CR-003": {
+      "status": "closed",
+      "title": "Adopt second Stitch design pack \u2014 7 new screens + 2 refreshes",
+      "type": "enhancement",
+      "source": "Stakeholder uploaded stitch_prompt_to_design_engine.zip + standalone SC-002 on 2026-06-11",
+      "owner": "Cowork 3P",
+      "scope": [
+        "04a_design"
+      ],
+      "opened_at": "2026-06-11T10:54:21Z",
+      "scoped_at": "2026-06-11T10:54:21Z",
+      "closed_at": "2026-06-11T11:01:31Z",
+      "released_in": null,
+      "scope_expansions": []
+    }
+  },
+  "last_updated": "2026-06-11T11:21:01Z"
+}

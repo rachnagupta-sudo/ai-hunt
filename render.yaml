@@ -1,0 +1,106 @@
+# Render IaC blueprint.
+#
+# Render reads this from the repo root and provisions / updates the
+# services listed below on each push to `main`. Hand-editing the
+# dashboard works too, but keeping the config in-repo gives PR review
+# over infra changes.
+#
+# Services:
+#   ai-hunt-backend   FastAPI web service. Auto-deploys on main; runs
+#                     scripts/deploy.sh as the pre-deploy hook so the
+#                     DB schema + catalog seed are current before Render
+#                     swaps traffic. Standard plan ($7/mo) per the
+#                     project overview.
+#   ai-hunt-typesense Private service running the Typesense binary on
+#                     a persistent disk (E05-Th01-S01-T01 lands the
+#                     schema; this just provisions the box).
+#
+# Secrets that are NOT in this file (set via the Render dashboard):
+#   DATABASE_URL                -- Supabase connection string
+#   UPSTASH_REDIS_REST_URL      -- Upstash REST endpoint
+#   UPSTASH_REDIS_REST_TOKEN
+#   CLERK_JWKS_URL
+#   CLERK_ISSUER
+#   CLERK_WEBHOOK_SIGNING_SECRET
+#   CLERK_SECRET_KEY            -- used by the GDPR hard-delete cron
+#   SENTRY_DSN_BACKEND          -- when E01-Th02-S01-T06 lands
+#   TYPESENSE_API_KEY
+#
+# Hot-disabling the seed in a hotfix: set SKIP_SEED=1 (and/or
+# SKIP_MIGRATIONS=1) as a service env var before triggering the deploy.
+
+services:
+  - type: web
+    name: ai-hunt-backend
+    runtime: docker
+    plan: standard
+    rootDir: code/backend
+    dockerfilePath: ./Dockerfile
+    region: ohio
+    autoDeploy: true
+    healthCheckPath: /healthz
+    # Idempotent: alembic upgrade head + python -m app.seed.
+    # Render holds traffic-swap until this exits 0.
+    preDeployCommand: bash scripts/deploy.sh
+    envVars:
+      - key: ENV
+        value: prod
+      - key: LOG_LEVEL
+        value: INFO
+      - key: LOG_JSON
+        value: "true"
+      # The cors origin should always include the prod FE origin; in
+      # staging this gets the preview URL injected at deploy time.
+      - key: CORS_ALLOW_ORIGINS
+        value: '["https://aieditorial.com","https://www.aieditorial.com"]'
+      - key: GDPR_HARD_DELETE_AFTER_DAYS
+        value: "30"
+      # Rate-limit defaults (overridable from the dashboard for incidents).
+      - key: RATE_LIMIT_ASSISTANT_PER_USER_PER_HOUR
+        value: "60"
+      - key: RATE_LIMIT_ASSISTANT_PER_IP_PER_MINUTE
+        value: "20"
+      - key: RATE_LIMIT_AUTH_PER_IP_PER_MINUTE
+        value: "5"
+
+  - type: pserv
+    name: ai-hunt-typesense
+    runtime: image
+    plan: starter
+    region: ohio
+    image:
+      url: typesense/typesense:0.25.2
+    disk:
+      name: typesense-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: TYPESENSE_DATA_DIR
+        value: /data
+      - key: TYPESENSE_API_KEY
+        sync: false  # set via dashboard
+    dockerCommand: >-
+      typesense-server --data-dir=/data
+      --api-key=$TYPESENSE_API_KEY --enable-cors
+
+# The GDPR hard-delete cron lives under cronJobs so it's a separate
+# managed schedule, not the web service. python -m app.jobs.hard_delete_users
+# is idempotent (E02-Th03-S01-T03).
+cronJobs:
+  - name: ai-hunt-gdpr-hard-delete
+    runtime: docker
+    plan: starter
+    rootDir: code/backend
+    dockerfilePath: ./Dockerfile
+    region: ohio
+    schedule: "17 3 * * *"  # 03:17 UTC daily — off-peak
+    dockerCommand: python -m app.jobs.hard_delete_users
+    envVars:
+      - fromService:
+          type: web
+          name: ai-hunt-backend
+          envVarKey: DATABASE_URL
+      - fromService:
+          type: web
+          name: ai-hunt-backend
+          envVarKey: CLERK_SECRET_KEY

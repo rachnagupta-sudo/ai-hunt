@@ -1,0 +1,10 @@
+# Default: let git decide. Override below for files that must keep LF.
+* text=auto
+
+Makefile        text eol=lf
+*.mk            text eol=lf
+*.sh            text eol=lf
+Dockerfile*     text eol=lf
+
+# Lockfiles: keep as-is, never normalize
+package-lock.json -text

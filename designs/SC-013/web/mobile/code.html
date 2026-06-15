@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Editorial — News Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@100..900&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c7c4d8",
+                    "bg-light": "#FFFFFF",
+                    "secondary-fixed": "#e0e0ff",
+                    "surface-variant": "#dae2fd",
+                    "text-muted-dark": "#A1A1AA",
+                    "text-subtle-dark": "#71717A",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#131b2e",
+                    "surface-tint": "#4d44e3",
+                    "surface-container-high": "#e2e7ff",
+                    "text-subtle-light": "#94A3B8",
+                    "border-light": "#E5E7EB",
+                    "on-tertiary": "#ffffff",
+                    "bg-muted-dark": "#111114",
+                    "success": "#16A34A",
+                    "tertiary-container": "#a44100",
+                    "on-surface-variant": "#464555",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-primary": "#ffffff",
+                    "on-background": "#131b2e",
+                    "surface-container-highest": "#dae2fd",
+                    "primary-fixed": "#e2dfff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-fixed-variant": "#2f3aa3",
+                    "primary": "#3525cd",
+                    "outline": "#777587",
+                    "border-dark": "#1F2128",
+                    "error-container": "#ffdad6",
+                    "background": "#faf8ff",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "surface-container-low": "#f2f3ff",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#eaedff",
+                    "bg-muted-light": "#FAFAFA",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface": "#faf8ff",
+                    "bg-dark": "#0A0A0B",
+                    "surface-bright": "#faf8ff",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-dim": "#d2d9f4",
+                    "secondary-container": "#8792fe",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "text-muted-light": "#475569",
+                    "text-dark": "#F4F4F5",
+                    "error": "#DC2626",
+                    "tertiary-fixed": "#ffdbcc",
+                    "tertiary": "#7e3000",
+                    "inverse-surface": "#283044",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#c3c0ff",
+                    "on-secondary-fixed": "#000767",
+                    "secondary": "#4953bc",
+                    "on-tertiary-container": "#ffd2be",
+                    "warning": "#F59E0B",
+                    "on-tertiary-fixed": "#351000",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-container": "#17228f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "lg": "16px",
+                    "xxl": "32px",
+                    "xs": "4px",
+                    "section": "48px",
+                    "sm": "8px",
+                    "md": "12px",
+                    "xl": "24px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "data-mono-sm": ["JetBrains Mono"],
+                    "heading-md": ["Geist Sans"],
+                    "display-lg": ["Geist Sans"],
+                    "data-mono": ["JetBrains Mono"],
+                    "display-md-mobile": ["Geist Sans"],
+                    "heading-lg": ["Geist Sans"],
+                    "body-lg": ["Inter"],
+                    "heading-sm": ["Geist Sans"],
+                    "caption": ["Inter"],
+                    "display-md": ["Geist Sans"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "data-mono-sm": ["12px", {"lineHeight": "1", "fontWeight": "400"}],
+                    "heading-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "data-mono": ["14px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "display-md-mobile": ["28px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "heading-lg": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                    "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "display-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.55", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #faf8ff;
+        }
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background-color: #c7c4d8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .news-card-hover {
+            transition: background-color 150ms ease-out;
+        }
+        .news-card-hover:active {
+            background-color: #f2f3ff;
+            transform: scale(0.995);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-sm text-body-sm min-h-screen flex flex-col max-w-[375px] mx-auto bg-background relative border-x border-outline-variant">
+<!-- TopAppBar -->
+<header class="bg-background sticky top-0 z-50 flex justify-between items-center px-lg h-16 w-full border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<button class="text-primary hover:bg-surface-container-low transition-colors duration-150 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-heading-lg text-heading-lg font-bold text-on-surface">AI Editorial</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvxa4Ej2Orb5KK9a22qKUm8Tcsk_5XQ8ssi_XnezU_asAfWJAFkMWzzkdqAhHj054ZGI5gMITimVUuGferZN3LDxQxz9qlKqQzWUrLTHWRtjhxt5FFOMT0AmF_OOsXi7O9YndYmqbk09DRJC_rBmSxAKjnYXxeFLeeyMSsyxOdHQT1SKealRh154u66B3ZuZlTUuwd61oG2kWUM6atmVXdgNBLu5TjU5seTn7CW4UpbMMGV_F3mMgDCu80y"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto hide-scrollbar pb-20">
+<!-- Editorial Hero Section -->
+<div class="px-lg py-xl bg-surface border-b border-outline-variant">
+<div class="flex flex-col gap-sm">
+<span class="font-data-mono-sm text-data-mono-sm text-primary uppercase tracking-wider">Daily Briefing</span>
+<h2 class="font-heading-lg text-heading-lg font-extrabold text-on-surface leading-tight">October 24, 2024</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Curated intelligence for professional builders. 12 updates today.</p>
+</div>
+</div>
+<!-- News Feed -->
+<section class="flex flex-col">
+<!-- News Item 1 -->
+<article class="bg-background p-lg border-b border-outline-variant news-card-hover">
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start gap-md">
+<h3 class="font-heading-sm text-heading-sm text-on-surface font-semibold leading-tight">Anthropic Unveils Computer Use Capability for Claude 3.5 Sonnet</h3>
+<div class="flex items-center gap-xs px-2 py-0.5 rounded-lg bg-green-50 text-success border border-green-200">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-data-mono-sm text-data-mono-sm">High</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-3">
+                        A breakthrough update allowing AI models to interact directly with computer interfaces, moving cursors, clicking buttons, and typing text just like a human operator. This signals a massive shift from chat-based AI to agentic systems.
+                    </p>
+<div class="flex items-center justify-between mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-5 h-5 rounded bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Source Favicon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsGH06dplqYLa-Ale-5bh09zx9S8wjCeBndKSdsEs7erAxAcCRNAxBIrBMevWLf4fcBU2GYreMnq7xak_JizNFUIpLSptbU-NuyRjjVOY1fli5BCjQMUHfGbAbny6W8F1b63FO-MM4uG4MGzzaG-6sRs9w8MoMObqU7BAWRUvO5ImAoC5GqJqMKrX1hBrZ1CavTiTbPIqHCftU2fBb5wU1gUwDmN4hcp5se5DiFBn7R6uCxhRwxB0tQuGEA"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-text-muted-light">anthropic.com</span>
+</div>
+<a class="flex items-center gap-xs text-primary font-data-mono-sm text-data-mono-sm font-semibold" href="#">
+                            VIEW TOOL
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- News Item 2 -->
+<article class="bg-background p-lg border-b border-outline-variant news-card-hover">
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start gap-md">
+<h3 class="font-heading-sm text-heading-sm text-on-surface font-semibold leading-tight">Stable Diffusion 3.5 Released with Enhanced Prompt Adherence</h3>
+<div class="flex items-center gap-xs px-2 py-0.5 rounded-lg bg-orange-50 text-warning border border-orange-200">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">info</span>
+<span class="font-data-mono-sm text-data-mono-sm">Med</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-3">
+                        Stability AI launches three new models in the SD 3.5 family, prioritizing performance on consumer hardware and vastly improved photorealism compared to previous open-weights versions.
+                    </p>
+<div class="flex items-center justify-between mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-5 h-5 rounded bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Source Favicon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuO5pVrCVxOZ674WtMqRVP6DSASGkMg0tSYdZ61U7_FonMX2gSwlJ-7D_eNHMFEg06hezl8jUjW8AAaNopLWZfEGWUKjdVYCyLD-lZZSu1Wthf-mMqhH2FRmgQFGsCWBCvZmksHHZsQSwmjsjakg31yIW7dABQcXnDILVW2lPogBVxIVTlbBqiRhRLNHTrooBKuG2KjUvT3kLNPVQdljdkAk-ZHfCzP3zU06LuN3x_v7D_xV8BOLFgw4QxH"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-text-muted-light">stability.ai</span>
+</div>
+<a class="flex items-center gap-xs text-primary font-data-mono-sm text-data-mono-sm font-semibold" href="#">
+                            VIEW TOOL
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Featured Image Break -->
+<div class="relative w-full h-48 border-b border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sophisticated close-up of a digital neural network interface, featuring glowing points of light and intricate data-driven connections. The aesthetic is clean and professional, using a refined color palette of deep navy blues and sharp white highlights. The lighting is low-key yet precise, creating a sense of advanced intelligence and editorial authority. The composition is balanced and minimalist, emphasizing the structural complexity of the AI system." src="https://lh3.googleusercontent.com/aida/AP1WRLue2x5oikQ7mzZSARF91JfaEocYWTyAsAkr7B3L5Gkh8IYa0s_Pl9lSZpz7ED97YKz-mHKXlzdygrdbyBsYdKDBDm0i2ispk1kna_jA9iuro9bLe7VJVdMpAwArBZUVNvLX4jWNwcwTQU9OsKcRGRPEScMMN3lerhYGwoT0KEw6PED27WsDT6Cz35_aF9pgLXFPYgkBr-qnHOtl2gJ-eiLY0wOPMhP-VwZUhipGRxO6yksLd71l2JA59KTt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-lg">
+<span class="font-data-mono-sm text-data-mono-sm text-white/80 uppercase">In-Depth Analysis</span>
+<h4 class="font-heading-sm text-heading-sm text-white font-bold">The Rise of Local LLMs</h4>
+</div>
+</div>
+<!-- News Item 3 -->
+<article class="bg-background p-lg border-b border-outline-variant news-card-hover">
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start gap-md">
+<h3 class="font-heading-sm text-heading-sm text-on-surface font-semibold leading-tight">Perplexity Introduces 'Internal Knowledge' Search for Enterprise</h3>
+<div class="flex items-center gap-xs px-2 py-0.5 rounded-lg bg-green-50 text-success border border-green-200">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-data-mono-sm text-data-mono-sm">High</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-3">
+                        Enterprise users can now search through their own documents alongside the web, providing a unified search interface for company wikis, PDFs, and internal research.
+                    </p>
+<div class="flex items-center justify-between mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-5 h-5 rounded bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Source Favicon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLug_Qt-QbXOzV6qECXPERJgpNSsU6LgC74Y1VxISjLTG6sS-IdI9NS1zl3RyEelq8-cqR3ZCccMj9plrrThJg4UzWSu4OtTLEbj3WjI8BF3O2rTWTzdKMqXNoPnJdQckT5_NX4JWMZZKhxKwyFy0t8n3C5ERwvYw29jb3hsC4bw67L1f0wvAxSJO1qY3Mvsgr6m9FV2BE0ZyvaJB-B40dEIVUGF0MR6pubfeSzeqOvISFhZW3pKR5SXEys"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-text-muted-light">perplexity.ai</span>
+</div>
+<a class="flex items-center gap-xs text-primary font-data-mono-sm text-data-mono-sm font-semibold" href="#">
+                            VIEW TOOL
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- News Item 4 -->
+<article class="bg-background p-lg border-b border-outline-variant news-card-hover">
+<div class="flex flex-col gap-md">
+<div class="flex justify-between items-start gap-md">
+<h3 class="font-heading-sm text-heading-sm text-on-surface font-semibold leading-tight">OpenAI Starts Rollout of SearchGPT to ChatGPT Plus Users</h3>
+<div class="flex items-center gap-xs px-2 py-0.5 rounded-lg bg-red-50 text-error border border-red-200">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cancel</span>
+<span class="font-data-mono-sm text-data-mono-sm">Low</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-sm text-body-sm line-clamp-3">
+                        Initially promising a standalone product, OpenAI has begun integrating its search capabilities directly into the ChatGPT interface for premium subscribers.
+                    </p>
+<div class="flex items-center justify-between mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-5 h-5 rounded bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Source Favicon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLtorCfmUfZUWwSlWUeon86cxHXcn-LxGSPUrH88gAnFXST2ZxCBdv5l0nEp44gg3rEpEqMw3ue_2lAdBw1Err5vt6-tzeGZPQsVtyyJi4jSuS4OtpuXyoqp9OLXKEabjMYY3pQx8J5FE__dAX60uzWtFAC9a_CWZZVEczWiul068R84LlGOScmscy0FotSn5wUCBCKpe1cNm0P496Vl-FmBQFfa7npUlRqj-cBPzBKZKeRK4YqFNp9BvLg"/>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-text-muted-light">openai.com</span>
+</div>
+<span class="text-text-subtle-light font-data-mono-sm text-data-mono-sm italic">Not Catalogued</span>
+</div>
+</div>
+</article>
+</section>
+<!-- More Button -->
+<div class="p-lg">
+<button class="w-full py-md px-lg border border-primary text-primary font-heading-sm text-heading-sm rounded-xl hover:bg-surface-container-low transition-all active:scale-95">
+                Load More Updates
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[375px] mx-auto z-50 bg-surface flex justify-around items-center h-16 px-md pb-safe border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 scale-110 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="font-caption text-caption">Feed</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+<span class="font-caption text-caption">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-caption text-caption">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="font-caption text-caption">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button: AI Assistant -->
+<button class="fixed bottom-20 right-6 w-12 h-12 bg-primary text-on-primary rounded-full shadow-md flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</button>
+<script>
+        // Simple micro-interaction for news cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('click', () => {
+                // Potential navigation logic
+                console.log('Navigating to article details...');
+            });
+        });
+    </script>
+</body></html>

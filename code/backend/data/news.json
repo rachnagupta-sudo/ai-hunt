@@ -1,0 +1,29 @@
+{
+  "$schema_version": 1,
+  "items": [
+    {
+      "title": "Anthropic ships Claude 4.7 with longer-context tool use",
+      "summary": "200k-token tool-use traces and a new in-flight steering API.",
+      "launched_date": "2026-06-10",
+      "source_url": "https://www.anthropic.com/news/claude-4-7",
+      "useful_label": "yes",
+      "tool_slug": null
+    },
+    {
+      "title": "Cursor 1.0 launches",
+      "summary": "Stable release with multi-file edits and project-wide refactors.",
+      "launched_date": "2026-06-08",
+      "source_url": "https://www.cursor.com/blog/1-0",
+      "useful_label": "yes",
+      "tool_slug": null
+    },
+    {
+      "title": "AI Hype Index: yet another 'second-brain' tool",
+      "summary": "Yet another note-taker promising AGI for personal knowledge management.",
+      "launched_date": "2026-06-05",
+      "source_url": "https://example.com/some-second-brain",
+      "useful_label": "overhyped",
+      "tool_slug": null
+    }
+  ]
+}

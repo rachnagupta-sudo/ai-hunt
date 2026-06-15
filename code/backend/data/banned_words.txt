@@ -1,0 +1,9 @@
+# Banned-word list for review moderation (BR-9).
+# One word per line; lines starting with '#' are comments.
+# Editorial owns curation (E06-Th01-S01-T03 [human]); this is a stub
+# placeholder so the moderation filter has SOMETHING to match against in
+# dev/tests. Production should replace this with the curated list.
+
+spam
+scam
+shitty

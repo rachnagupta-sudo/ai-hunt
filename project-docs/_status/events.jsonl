@@ -1,0 +1,34 @@
+{"ts":"2026-06-09T16:59:26Z","event":"project_created","project_id":"ai-hunt","project_name":"Which AI Tool Is Actually Worth Using For My Work?","type":"greenfield","by":"Cowork 3P"}
+{"ts":"2026-06-09T17:10:27Z","event":"phase_started","phase":"00_kb","by":"Cowork 3P","artifact_md":"project-docs/00_kb.md"}
+{"ts":"2026-06-09T17:12:36Z","event":"phase_frozen","phase":"00_kb","by":"Cowork 3P","artifact_md":"project-docs/00_kb.md","duration_minutes":2}
+{"ts":"2026-06-09T17:29:59Z","event":"phase_started","phase":"01_brs","by":"Cowork 3P","artifact_md":"project-docs/01_brs.md"}
+{"ts":"2026-06-09T17:32:35Z","event":"phase_frozen","phase":"01_brs","by":"Cowork 3P","artifact_md":"project-docs/01_brs.md","artifact_human":"project-docs/_readable/01_brs.pdf","duration_minutes":2}
+{"ts":"2026-06-09T17:42:11Z","event":"cr_opened","cr_id":"CR-001","title":"Login required before onboarding (auth-first model)","type":"enhancement"}
+{"ts":"2026-06-09T17:42:45Z","event":"cr_scoped","cr_id":"CR-001","phases":["00_kb","01_brs"]}
+{"ts":"2026-06-09T17:43:24Z","event":"phase_frozen","phase":"00_kb","by":"Cowork 3P","artifact_md":"project-docs/00_kb.md","duration_minutes":32}
+{"ts":"2026-06-09T17:45:37Z","event":"phase_frozen","phase":"01_brs","by":"Cowork 3P","artifact_md":"project-docs/01_brs.md","artifact_human":"project-docs/_readable/01_brs.pdf","duration_minutes":15}
+{"ts":"2026-06-09T17:45:51Z","event":"cr_closed","cr_id":"CR-001"}
+{"ts":"2026-06-09T17:51:30Z","event":"phase_started","phase":"02b_architecture","artifact_md":"project-docs/02b_architecture.md","thread":"build"}
+{"ts":"2026-06-09T17:57:36Z","event":"phase_frozen","phase":"02b_architecture","by":"Cowork 3P","artifact_md":"project-docs/02b_architecture.md","artifact_human":"project-docs/_readable/02b_architecture.html","duration_minutes":6,"thread":"build"}
+{"ts":"2026-06-09T18:05:07Z","event":"phase_started","phase":"02a_screens","by":"Cowork 3P","artifact_md":"project-docs/02a_screens.md","thread":"design"}
+{"ts":"2026-06-09T18:05:10Z","event":"phase_frozen","phase":"02a_screens","by":"Cowork 3P","artifact_md":"project-docs/02a_screens.md","artifact_human":"project-docs/_readable/02a_screens.pdf","duration_minutes":0,"thread":"design"}
+{"ts":"2026-06-09T18:07:18Z","event":"phase_started","phase":"03a_designer_prompts","artifact_md":"project-docs/03a_designer_prompts.md","thread":"design"}
+{"ts":"2026-06-09T18:31:05Z","event":"phase_started","phase":"03b_test_cases","artifact_md":"project-docs/03b_test_cases.md","thread":"build"}
+{"ts":"2026-06-09T18:36:33Z","event":"phase_frozen","phase":"03b_test_cases","by":"Cowork 3P","artifact_md":"project-docs/03b_test_cases.md","artifact_human":"project-docs/_readable/03b_test_cases.xlsx","duration_minutes":5,"thread":"build"}
+{"ts":"2026-06-09T18:36:39Z","event":"phase_started","phase":"04b_task_breakdown","artifact_md":"project-docs/04b_task_breakdown.md","thread":"build"}
+{"ts":"2026-06-11T08:35:31Z","event":"cr_opened","cr_id":"CR-002","title":"Adopt 'AI Editorial' brand + mobile-first bottom-tab IA from Stitch designs","type":"enhancement"}
+{"ts":"2026-06-11T08:35:59Z","event":"cr_scoped","cr_id":"CR-002","phases":["00_kb","01_brs","02a_screens","03a_designer_prompts"]}
+{"ts":"2026-06-11T08:42:46Z","event":"phase_frozen","phase":"00_kb","by":"Cowork 3P","artifact_md":"project-docs/00_kb.md","duration_minutes":2372}
+{"ts":"2026-06-11T08:42:51Z","event":"phase_frozen","phase":"01_brs","by":"Cowork 3P","artifact_md":"project-docs/01_brs.md","artifact_human":"project-docs/_readable/01_brs.pdf","duration_minutes":2352}
+{"ts":"2026-06-11T08:42:55Z","event":"phase_frozen","phase":"02a_screens","by":"Cowork 3P","artifact_md":"project-docs/02a_screens.md","artifact_human":"project-docs/_readable/02a_screens.pdf","duration_minutes":2317,"thread":"design"}
+{"ts":"2026-06-11T08:44:03Z","event":"phase_frozen","phase":"03a_designer_prompts","by":"Cowork 3P","artifact_md":"project-docs/03a_designer_prompts.md","duration_minutes":2316,"thread":"design"}
+{"ts":"2026-06-11T08:44:58Z","event":"cr_closed","cr_id":"CR-002"}
+{"ts":"2026-06-11T08:44:58Z","event":"phase_started","phase":"04a_design","artifact_md":"project-docs/04a_design.md","thread":"design"}
+{"ts":"2026-06-11T08:51:39Z","event":"phase_frozen","phase":"04a_design","by":"Cowork 3P","artifact_md":"project-docs/04a_design.md","duration_minutes":6,"thread":"design"}
+{"ts":"2026-06-11T10:54:21Z","event":"cr_opened","cr_id":"CR-003","title":"Adopt second Stitch design pack \u2014 7 new screens + 2 refreshes","type":"enhancement"}
+{"ts":"2026-06-11T10:54:21Z","event":"cr_scoped","cr_id":"CR-003","phases":["04a_design"]}
+{"ts":"2026-06-11T11:01:31Z","event":"phase_frozen","phase":"04a_design","by":"Cowork 3P","artifact_md":"project-docs/04a_design.md","duration_minutes":136,"thread":"design"}
+{"ts":"2026-06-11T11:01:31Z","event":"cr_closed","cr_id":"CR-003"}
+{"ts":"2026-06-11T11:03:53Z","event":"phase_frozen","phase":"04b_task_breakdown","by":"Cowork 3P","artifact_md":"project-docs/04b_task_breakdown.md","artifact_human":"project-docs/_readable/04b_task_breakdown.xlsx","duration_minutes":2427,"thread":"build"}
+{"ts":"2026-06-11T11:21:01Z","event":"phase_started","phase":"05_development","by":"Cowork 3P"}
+{"ts":"2026-06-11T11:21:01Z","event":"briefs_generated","phase":"05_development"}

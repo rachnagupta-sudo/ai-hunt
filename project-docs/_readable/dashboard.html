@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Which AI Tool Is Actually Worth Using For My Work? — Project Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #f7f7fb;
+    --bg-grad-1: #f0f4ff;
+    --bg-grad-2: #f7f7fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --muted-2: #94a3b8;
+    --border: #e4e7ee;
+    --border-strong: #cbd5e1;
+
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --primary-grad: linear-gradient(135deg, #6366f1, #4f46e5);
+
+    --success: #10b981;
+    --success-soft: #d1fae5;
+    --warning: #f59e0b;
+    --warning-soft: #fef3c7;
+    --danger: #ef4444;
+    --danger-soft: #fee2e2;
+    --info: #0ea5e9;
+    --info-soft: #e0f2fe;
+    --rose: #ec4899;
+    --rose-soft: #fce7f3;
+    --teal: #14b8a6;
+    --teal-soft: #ccfbf1;
+
+    --code-bg: #f1f5f9;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(circle at top left, var(--bg-grad-1) 0%, var(--bg) 50%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === Header === */
+  header.hero {
+    padding: 28px 36px 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  header.hero h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header.hero .meta { color: var(--muted); font-size: 13px; line-height: 1.7; }
+  header.hero .meta strong { color: var(--ink-2); }
+  header.hero .meta code {
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--primary);
+  }
+
+  /* === Tabs === */
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  nav.tabs button {
+    border: 0; background: transparent;
+    padding: 14px 18px;
+    font: inherit; font-size: 13.5px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.15s;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+  }
+  nav.tabs button .badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--primary-soft); color: var(--primary);
+    font-size: 11px; font-weight: 600;
+    padding: 1px 7px; border-radius: 999px;
+    min-width: 18px;
+  }
+  nav.tabs button.active .badge { background: var(--primary); color: white; }
+  nav.tabs button .badge.warn { background: var(--warning-soft); color: #92400e; }
+  nav.tabs button .badge.danger { background: var(--danger-soft); color: #991b1b; }
+
+  main { padding: 24px 36px 80px; max-width: 1320px; margin: 0 auto; }
+
+  section.tab-panel { display: none; animation: fadeIn 0.18s ease; }
+  section.tab-panel.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* === Cards === */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card.elev { box-shadow: var(--shadow-md); }
+
+  .grid { display: grid; gap: 16px; }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid.auto { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  @media (max-width: 1000px) {
+    .grid.cols-3, .grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; }
+  }
+
+  .stat-card { display: flex; flex-direction: column; gap: 6px; }
+  .stat-card .label {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  }
+  .stat-card .value { font-size: 30px; font-weight: 700; color: var(--ink); line-height: 1.05; }
+  .stat-card .sub { color: var(--muted); font-size: 13px; }
+  .stat-card.success .value { color: var(--success); }
+  .stat-card.warning .value { color: var(--warning); }
+  .stat-card.danger .value { color: var(--danger); }
+  .stat-card.primary .value { color: var(--primary); }
+
+  /* === Section headings === */
+  h2.section {
+    font-size: 20px; margin: 0 0 14px; color: var(--ink);
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2.section .pip {
+    width: 8px; height: 24px; border-radius: 3px;
+    background: var(--primary-grad);
+  }
+  h3 { font-size: 15px; margin: 22px 0 10px; color: var(--ink-2); font-weight: 600; }
+
+  /* === Status pills === */
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em;
+  }
+  .pill.frozen        { background: var(--success-soft); color: #065f46; }
+  .pill.in_progress   { background: var(--warning-soft); color: #92400e; }
+  .pill.in_dev        { background: var(--warning-soft); color: #92400e; }
+  .pill.in_review     { background: var(--rose-soft); color: #9d174d; }
+  .pill.awaiting_review { background: var(--rose-soft); color: #9d174d; }
+  .pill.revising      { background: var(--rose-soft); color: #9d174d; }
+  .pill.blocked       { background: #e2e8f0; color: #334155; }
+  .pill.not_started   { background: #f1f5f9; color: #64748b; }
+  .pill.done          { background: var(--success-soft); color: #065f46; }
+  .pill.pass          { background: var(--success-soft); color: #065f46; }
+  .pill.fail          { background: var(--danger-soft); color: #991b1b; }
+  .pill.flaky         { background: var(--warning-soft); color: #92400e; }
+  .pill.not_run       { background: #f1f5f9; color: #64748b; }
+  .pill.skipped       { background: #f1f5f9; color: #64748b; }
+  .pill.proposed      { background: var(--info-soft); color: #075985; }
+  .pill.scoped        { background: var(--rose-soft); color: #9d174d; }
+  .pill.in-development { background: var(--warning-soft); color: #92400e; }
+  .pill.closed        { background: var(--success-soft); color: #065f46; }
+  .pill.feature       { background: var(--primary-soft); color: var(--primary); }
+  .pill.bug           { background: var(--danger-soft); color: #991b1b; }
+  .pill.enhancement   { background: var(--teal-soft); color: #115e59; }
+  .pill.refactor      { background: #f3e8ff; color: #6b21a8; }
+
+  /* === Tables === */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13.5px; background: transparent;
+  }
+  th, td {
+    padding: 10px 12px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    color: var(--muted); font-weight: 600; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-strong);
+    cursor: pointer; user-select: none;
+    background: rgba(248,250,252,0.5);
+  }
+  th:hover { color: var(--ink); }
+  th.sort-asc::after  { content: ' ↑'; color: var(--primary); }
+  th.sort-desc::after { content: ' ↓'; color: var(--primary); }
+  tbody tr { transition: background 0.1s; }
+  tbody tr:hover { background: rgba(99, 102, 241, 0.04); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  /* === Progress bar === */
+  .progress {
+    width: 100%; height: 8px; background: var(--border);
+    border-radius: 999px; overflow: hidden; position: relative;
+  }
+  .progress > div {
+    height: 100%; border-radius: 999px;
+    background: var(--primary-grad);
+    transition: width 0.3s ease;
+  }
+  .progress.success > div { background: linear-gradient(90deg, #34d399, #10b981); }
+  .progress.warning > div { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .progress.danger > div  { background: linear-gradient(90deg, #f87171, #ef4444); }
+  .progress.thin { height: 5px; }
+
+  .progress-row {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 6px; align-items: center;
+  }
+  .progress-row .pct { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* === Health alerts === */
+  .alert {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border-radius: 10px;
+    border: 1px solid;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .alert.info     { background: var(--info-soft); border-color: #7dd3fc; color: #075985; }
+  .alert.warning  { background: var(--warning-soft); border-color: #fcd34d; color: #92400e; }
+  .alert.danger   { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; }
+  .alert.success  { background: var(--success-soft); border-color: #6ee7b7; color: #065f46; }
+  .alert .icon {
+    width: 22px; height: 22px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; font-weight: 700; font-size: 13px;
+  }
+  .alert.warning .icon { background: var(--warning); color: white; }
+  .alert.danger .icon  { background: var(--danger); color: white; }
+  .alert.info .icon    { background: var(--info); color: white; }
+  .alert.success .icon { background: var(--success); color: white; }
+  .alert .body { flex: 1; }
+  .alert .body strong { display: block; margin-bottom: 2px; }
+
+  /* === Filter chips === */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--panel); color: var(--ink-2);
+    border: 1px solid var(--border);
+    font-size: 12.5px; cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* === Code === */
+  code {
+    background: var(--code-bg); padding: 1px 6px; border-radius: 4px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px;
+    color: var(--primary);
+  }
+
+  /* === Donut center === */
+  .donut-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+  .donut-center {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; pointer-events: none;
+  }
+  .donut-center .big { font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .donut-center .small { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* === Timeline === */
+  .gantt-row {
+    display: grid; grid-template-columns: 180px 1fr 80px;
+    gap: 12px; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+  }
+  .gantt-row:last-child { border-bottom: 0; }
+  .gantt-row .name { font-size: 13px; }
+  .gantt-row .bar-track {
+    position: relative; height: 18px;
+    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+    border-radius: 4px;
+  }
+  .gantt-row .bar {
+    position: absolute; top: 2px; bottom: 2px;
+    border-radius: 3px;
+    background: var(--primary-grad);
+  }
+  .gantt-row .bar.frozen { background: linear-gradient(135deg, #34d399, #10b981); }
+  .gantt-row .bar.in_progress { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .gantt-row .bar.revising { background: linear-gradient(135deg, #f472b6, #ec4899); }
+  .gantt-row .duration { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* === Empty state === */
+  .empty {
+    text-align: center; padding: 40px 20px;
+    color: var(--muted-2); font-size: 13.5px;
+  }
+  .empty .ico { font-size: 28px; margin-bottom: 6px; }
+
+  /* === Footer === */
+  footer.f {
+    padding: 20px 36px;
+    color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+  footer.f code {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border); padding: 1px 5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Which AI Tool Is Actually Worth Using For My Work?</h1>
+  <div class="meta">
+    <strong>Project ID:</strong> <code>ai-hunt</code> ·
+    <strong>Type:</strong> greenfield ·
+    <strong>Lead:</strong> Cowork 3P ·
+    <strong>Created:</strong> 2026-06-09 16:59 ·
+    <strong>Last updated:</strong> 2026-06-11 11:03
+  </div>
+  <div class="meta" style="margin-top:6px;"><strong>Objective:</strong> Help users find AI tools genuinely worth using for their actual role and tasks, not generic directory results.</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <!-- buttons injected by JS -->
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<!-- TAB 1 — OVERVIEW + HEALTH -->
+<!-- ============================================================ -->
+<section class="tab-panel active" id="tab-overview" data-title="Overview">
+
+  <h2 class="section"><span class="pip"></span>Project completion</h2>
+
+  <div class="grid cols-3" style="margin-bottom: 22px;">
+    <!-- Big donut -->
+    <div class="card elev" style="grid-column: span 1;">
+      <div class="label" style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px;">Overall completion</div>
+      <div class="donut-wrap">
+        <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100.0" cy="100.0" r="91.0" fill="none" stroke="#e4e7ee" stroke-width="18"/>
+  <circle cx="100.0" cy="100.0" r="91.0" fill="none"
+          stroke="url(#donut-grad)" stroke-width="18"
+          stroke-linecap="round"
+          stroke-dasharray="160.10 411.67"
+          transform="rotate(-90 100.0 100.0)"/>
+  <defs>
+    <linearGradient id="donut-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+</svg>
+        <div class="donut-center">
+          <div class="big">28%</div>
+          <div class="small">phases 55% · tasks 0%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick metrics -->
+    <div class="card elev stat-card primary">
+      <div class="label">Frozen phases</div>
+      <div class="value">8 / 12</div>
+      <div class="sub">67% phases sealed</div>
+    </div>
+
+    <div class="card elev stat-card warning">
+      <div class="label">Active right now</div>
+      <div class="value" style="font-size: 17px; line-height: 1.4;">—</div>
+      <div class="sub">In progress / revising</div>
+    </div>
+
+    <div class="card elev stat-card success">
+      <div class="label">Tasks done</div>
+      <div class="value">0 / 118</div>
+      <div class="sub">0% of breakdown complete</div>
+    </div>
+
+    <div class="card elev stat-card">
+      <div class="label">Tests passing</div>
+      <div class="value">0 / 83</div>
+      <div class="sub">0 failing · 83 not run</div>
+    </div>
+
+    <div class="card elev stat-card">
+      <div class="label">Open CRs</div>
+      <div class="value">0</div>
+      <div class="sub">3 closed · 3 total</div>
+    </div>
+  </div>
+
+  <h2 class="section"><span class="pip"></span>Health check</h2>
+  <div id="health-block">
+    
+<div class="alert success">
+  <span class="icon">✓</span>
+  <div class="body"><strong>All clear</strong>No stuck phases, no open Fix Packets, no awaiting reviews, no blocked tasks. Carry on.</div>
+</div>
+
+  </div>
+
+  <h2 class="section" style="margin-top: 22px;"><span class="pip"></span>Recent activity</h2>
+  <div class="card elev">
+    <div style="display:flex;flex-direction:column;gap:8px;"><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 11:03</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>04b_task_breakdown</code> · by Cowork 3P <span style="color:var(--muted-2);">(1d 16h · → project-docs/_readable/04b_task_breakdown.xlsx)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 11:01</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">cr_closed</div><div style="font-size:13px;color:var(--muted);"><span style="color:var(--muted-2);">(CR-003)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 11:01</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>04a_design</code> · by Cowork 3P <span style="color:var(--muted-2);">(2h 16m)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 10:54</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">cr_scoped</div><div style="font-size:13px;color:var(--muted);"><span style="color:var(--muted-2);">(CR-003)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 10:54</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">cr_opened</div><div style="font-size:13px;color:var(--muted);"><span style="color:var(--muted-2);">(CR-003)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:51</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>04a_design</code> · by Cowork 3P <span style="color:var(--muted-2);">(6m)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:44</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_started</div><div style="font-size:13px;color:var(--muted);"><code>04a_design</code> </div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:44</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">cr_closed</div><div style="font-size:13px;color:var(--muted);"><span style="color:var(--muted-2);">(CR-002)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:44</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>03a_designer_prompts</code> · by Cowork 3P <span style="color:var(--muted-2);">(1d 14h)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:42</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>02a_screens</code> · by Cowork 3P <span style="color:var(--muted-2);">(1d 14h · → project-docs/_readable/02a_screens.pdf)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:42</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>01_brs</code> · by Cowork 3P <span style="color:var(--muted-2);">(1d 15h · → project-docs/_readable/01_brs.pdf)</span></div></div><div style="display:grid;grid-template-columns:140px 200px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);"><div style="font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;">2026-06-11 08:42</div><div style="font-size:13px;font-weight:600;color:var(--ink-2);">phase_frozen</div><div style="font-size:13px;color:var(--muted);"><code>00_kb</code> · by Cowork 3P <span style="color:var(--muted-2);">(1d 15h)</span></div></div></div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 2 — PHASES -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-phases" data-title="Phases">
+  <h2 class="section"><span class="pip"></span>Lifecycle phases</h2>
+
+  <div class="card elev" style="margin-bottom: 18px;">
+    <h3 style="margin-top:0;">Duration per phase</h3>
+    
+<div class="progress-row">
+  <div style="font-size:13px;">Knowledge Base</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:97.7%;"></div></div>
+  <div class="pct">1d 15h</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">BRS</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:96.9%;"></div></div>
+  <div class="pct">1d 15h</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Screens (Design Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:95.5%;"></div></div>
+  <div class="pct">1d 14h</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Architecture (Build Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:0.2%;"></div></div>
+  <div class="pct">6m</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Designer Prompts (Design Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:95.4%;"></div></div>
+  <div class="pct">1d 14h</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Test Cases (Build Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:0.2%;"></div></div>
+  <div class="pct">5m</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Design (Design Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:5.6%;"></div></div>
+  <div class="pct">2h 16m</div>
+</div>
+
+<div class="progress-row">
+  <div style="font-size:13px;">Task Breakdown (Build Thread)</div>
+  <div></div>
+</div>
+<div class="progress-row" style="margin-bottom:10px;">
+  <div class="progress" style="height:14px;"><div style="width:100.0%;"></div></div>
+  <div class="pct">1d 16h</div>
+</div>
+
+  </div>
+
+  <div class="card elev">
+    <h3 style="margin-top:0;">Detail</h3>
+    <table id="phases-table">
+      <thead><tr>
+        <th>Phase</th><th>Status</th><th>Started</th><th>Frozen</th><th>Duration</th><th>Reviewer</th><th>Artifact</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="frozen"><td><strong>00_kb</strong><br><span style="color:var(--muted);font-size:12px;">Knowledge Base</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 17:10</td><td>2026-06-11 08:42</td><td>1d 15h</td><td>Cowork 3P</td><td><code>project-docs/00_kb.md</code></td></tr><tr data-status="frozen"><td><strong>01_brs</strong><br><span style="color:var(--muted);font-size:12px;">BRS</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 17:29</td><td>2026-06-11 08:42</td><td>1d 15h</td><td>Cowork 3P</td><td><code>project-docs/_readable/01_brs.pdf</code></td></tr><tr data-status="frozen"><td><strong>02a_screens</strong><br><span style="color:var(--muted);font-size:12px;">Screens (Design Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 18:05</td><td>2026-06-11 08:42</td><td>1d 14h</td><td>Cowork 3P</td><td><code>project-docs/_readable/02a_screens.pdf</code></td></tr><tr data-status="frozen"><td><strong>02b_architecture</strong><br><span style="color:var(--muted);font-size:12px;">Architecture (Build Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 17:51</td><td>2026-06-09 17:57</td><td>6m</td><td>Cowork 3P</td><td><code>project-docs/_readable/02b_architecture.html</code></td></tr><tr data-status="frozen"><td><strong>03a_designer_prompts</strong><br><span style="color:var(--muted);font-size:12px;">Designer Prompts (Design Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 18:07</td><td>2026-06-11 08:44</td><td>1d 14h</td><td>Cowork 3P</td><td><code>project-docs/03a_designer_prompts.md</code></td></tr><tr data-status="frozen"><td><strong>03b_test_cases</strong><br><span style="color:var(--muted);font-size:12px;">Test Cases (Build Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 18:31</td><td>2026-06-09 18:36</td><td>5m</td><td>Cowork 3P</td><td><code>project-docs/_readable/03b_test_cases.xlsx</code></td></tr><tr data-status="frozen"><td><strong>04a_design</strong><br><span style="color:var(--muted);font-size:12px;">Design (Design Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-11 08:44</td><td>2026-06-11 11:01</td><td>2h 16m</td><td>Cowork 3P</td><td><code>project-docs/04a_design.md</code></td></tr><tr data-status="frozen"><td><strong>04b_task_breakdown</strong><br><span style="color:var(--muted);font-size:12px;">Task Breakdown (Build Thread)</span></td><td><span class="pill frozen">frozen</span></td><td>2026-06-09 18:36</td><td>2026-06-11 11:03</td><td>1d 16h</td><td>Cowork 3P</td><td><code>project-docs/_readable/04b_task_breakdown.xlsx</code></td></tr><tr data-status="not_started"><td><strong>05_development</strong><br><span style="color:var(--muted);font-size:12px;">Development</span></td><td><span class="pill not_started">not_started</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><code>—</code></td></tr><tr data-status="not_started"><td><strong>06_testing</strong><br><span style="color:var(--muted);font-size:12px;">Testing</span></td><td><span class="pill not_started">not_started</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><code>—</code></td></tr><tr data-status="blocked"><td><strong>07_code_review</strong><br><span style="color:var(--muted);font-size:12px;">Code Review</span></td><td><span class="pill blocked">blocked</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><code>—</code></td></tr><tr data-status="blocked"><td><strong>08_release</strong><br><span style="color:var(--muted);font-size:12px;">Release</span></td><td><span class="pill blocked">blocked</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td><code>—</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 3 — STORIES -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-stories" data-title="Stories">
+  <h2 class="section"><span class="pip"></span>Themes &amp; Stories</h2>
+
+  <div class="card elev">
+    <h3 style="margin:18px 0 10px;">E01 — Foundation</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E01-Th01-S01</code>
+    <strong style="font-size:14px;">As the developer, I want a working monorepo so that I can run frontend + backend locally with one command.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Repo &amp; CI scaffold</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Frontend (0/1)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #f472b6, #ec4899);"></div></div>
+</div>
+
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/3)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E01-Th01-S02</code>
+    <strong style="font-size:14px;">As the developer, I want CI on every PR.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Repo &amp; CI scaffold</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/3)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E01-Th02-S01</code>
+    <strong style="font-size:14px;">As the operator, I want deploys triggered on merge to main.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Hosting &amp; deploy</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E02 — Auth &amp; Profile</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E02-Th01-S01</code>
+    <strong style="font-size:14px;">As a visitor, I can log in via Google / GitHub / email magic-link.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Clerk integration &amp; session middleware</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/7)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E02-Th01-S02</code>
+    <strong style="font-size:14px;">As the system, I receive Clerk&#x27;s `user.created` webhook and mirror the user into Postgres.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Clerk integration &amp; session middleware</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/3)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E02-Th02-S01</code>
+    <strong style="font-size:14px;">As an authenticated user without a profile, I complete onboarding and land on a dashboard.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Onboarding wizard (4-step)</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/11)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E02-Th03-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I can edit my profile, log out, or delete my account.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th03 — Account &amp; GDPR delete</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E03 — Catalog &amp; Recommender</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E03-Th01-S01</code>
+    <strong style="font-size:14px;">As the system, I have a queryable catalog seeded from JSON.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Tool catalog</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E03-Th02-S01</code>
+    <strong style="font-size:14px;">As an authenticated user with a profile, I see ≥6 ranked tools on my dashboard.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Recommender pipeline</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/12)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E03-Th02-S02</code>
+    <strong style="font-size:14px;">As an authenticated user, I see &quot;Overhyped&quot; badges where applicable.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Recommender pipeline</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/3)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E04 — Tool detail · Compare · Bookmarks</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E04-Th01-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I see full context on one tool at /tools/{slug}.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Tool detail page</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/5)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E04-Th02-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I compare 2–4 tools at /compare.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Side-by-side compare</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/4)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E04-Th03-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I bookmark tools and revisit them at /bookmarks.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th03 — Bookmarks</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/5)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E05 — Search · Collections · News</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E05-Th01-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I get sub-200ms typeahead and filter results.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Search &amp; filters</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E05-Th02-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I browse curated collections.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Collections</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E05-Th03-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I follow a curated news feed.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th03 — News feed</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/4)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E06 — Reviews · AI Assistant</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E06-Th01-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I post a review on a tool.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Reviews</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E06-Th02-S01</code>
+    <strong style="font-size:14px;">As an authenticated user, I ask the AI assistant which tool fits a task.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — AI assistant</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/8)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+<h3 style="margin:18px 0 10px;">E07 — Polish · A11y · SEO · Hardening</h3>
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E07-Th01-S01</code>
+    <strong style="font-size:14px;">As any user, I get full parity in dark mode and on mobile.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th01 — Dark mode + responsive</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/4)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E07-Th02-S01</code>
+    <strong style="font-size:14px;">As any user, the site meets WCAG AA + SEO + security baseline.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th02 — Accessibility, SEO, observability, security baseline</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/6)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+<div style="padding:14px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fafbfc;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <code>E07-Th03-S01</code>
+    <strong style="font-size:14px;">As a visitor, the landing page communicates value clearly.</strong>
+    
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px;">Th03 — Landing + Auth-gate polish</div>
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted-2);"><span>Overall</span><span>0%</span></div>
+  <div class="progress thin success"><div style="width:0%;"></div></div>
+</div>
+
+  
+  
+<div style="margin-top:6px;">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span>Backend (0/3)</span><span>0%</span></div>
+  <div class="progress thin"><div style="width:0%;background: linear-gradient(90deg, #818cf8, #4f46e5);"></div></div>
+</div>
+
+</div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 4 — TASKS -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-tasks" data-title="Tasks">
+  <h2 class="section"><span class="pip"></span>Tasks</h2>
+
+  <div class="grid cols-2" style="margin-bottom: 18px;">
+    <div class="card elev">
+      <h3 style="margin-top:0;">Status breakdown</h3>
+      <div style="display:flex;align-items:center;gap:24px;">
+  <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 110.0,110.0 L 110.00,4.00 A 106.0,106.0 0 1 1 110.00,4.00 Z" fill="#cbd5e1" stroke="white" stroke-width="2"/>
+  </svg>
+  <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#10b981;opacity:0.4;"></span>Done <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;opacity:0.4;"></span>In progress <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#ec4899;opacity:0.4;"></span>In review <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#64748b;opacity:0.4;"></span>Blocked <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="width:10px;height:10px;border-radius:2px;background:#cbd5e1;"></span>Not started <span style="margin-left:auto;font-variant-numeric:tabular-nums;color:#475569;">118 (100%)</span></div>
+  </div>
+</div>
+    </div>
+    <div class="card elev stat-card primary">
+      <div class="label">Sprint progress</div>
+      <div class="value">0 / 118</div>
+      <div class="progress" style="margin-top: 10px;"><div style="width: 0%;"></div></div>
+      <div class="sub" style="margin-top: 6px;">0% complete</div>
+    </div>
+  </div>
+
+  <div class="card elev">
+    <div class="filters">
+      <span class="chip active" data-filter="all">All</span>
+      <span class="chip" data-filter="not_started">Not started</span>
+      <span class="chip" data-filter="in_progress">In progress</span>
+      <span class="chip" data-filter="in_review">In review</span>
+      <span class="chip" data-filter="blocked">Blocked</span>
+      <span class="chip" data-filter="done">Done</span>
+    </div>
+
+    <table id="tasks-table">
+      <thead><tr>
+        <th>Task ID</th><th>Title</th><th>Story</th><th>Owner</th><th>Tool</th><th>Estimate</th><th>Depends on</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="not_started"><td><code>E01-Th01-S01-T01</code></td><td>Init Next.js 14 frontend skeleton</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S01-T02</code></td><td>Init FastAPI backend skeleton</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S01-T03</code></td><td>docker-compose for Postgres + Redis + Typesense</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01, T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S01-T04</code></td><td>Root README + make targets</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S02-T01</code></td><td>GH Actions FE workflow</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E01-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S02-T02</code></td><td>GH Actions BE workflow</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th01-S02-T03</code></td><td>Branch protection on `main`</td><td><span style="font-size:12px;color:var(--muted);">E01-Th01-S02</span></td><td>human</td><td><code>human</code></td><td>0.1d</td><td>T01, T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T01</code></td><td>Provision Vercel project + env vars</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T02</code></td><td>Provision Render web + private services</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>0.5d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T03</code></td><td>Provision Supabase Postgres</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T04</code></td><td>Provision Upstash Redis</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>0.1d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T05</code></td><td>Provision Clerk dev + prod tenants</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E01-Th02-S01-T06</code></td><td>Wire Sentry on FE + BE</td><td><span style="font-size:12px;color:var(--muted);">E01-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01, T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T01</code></td><td>Install @clerk/nextjs + ClerkProvider</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th02-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T02</code></td><td>Render `/login` route with branded SignIn widget</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T03</code></td><td>Configure Clerk to enable Google + GitHub OAuth</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>E01-Th02-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T04</code></td><td>Configure magic-link email template + 15-min TTL</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T05</code></td><td>Implement BR-11 auth gate via Next.js middleware</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T06</code></td><td>Implement FastAPI Clerk JWT verifier dependency</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S01-T07</code></td><td>Logout button + flow</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S02-T01</code></td><td>`users` table migration</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S02-T02</code></td><td>`/api/webhooks/clerk` route</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th01-S02-T03</code></td><td>Idempotent `ensure_user(user_id, email)` helper</td><td><span style="font-size:12px;color:var(--muted);">E02-Th01-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T01</code></td><td>`profiles` table migration</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E02-Th01-S02-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T02</code></td><td>Seed `taxonomy.json` (14 dept × roles × tasks × priorities)</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T03</code></td><td>API: `GET /api/profiles/me`</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T04</code></td><td>API: `PUT /api/profiles/me`</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T05</code></td><td>API: `GET /api/taxonomy`</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T06</code></td><td>UI: `/onboarding` layout w/ progress bar shell</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E02-Th01-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T07</code></td><td>UI: Step 1 — Department cards</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T06, T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T08</code></td><td>UI: Step 2 — Role chips + Other</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T07</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T09</code></td><td>UI: Step 3 — Task chips multi-select</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T08</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T10</code></td><td>UI: Step 4 — Priority chips + submit</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T09, T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th02-S01-T11</code></td><td>Tests: TC-FUNC-002…005 + TC-NEG-002…005</td><td><span style="font-size:12px;color:var(--muted);">E02-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T03..T10</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T01</code></td><td>API: `PATCH /api/profiles/me` partial updates</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E02-Th02-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T02</code></td><td>API: `POST /api/account/delete`</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T03</code></td><td>Cron: daily hard-delete of users where `deleted_at &lt; now-30d`</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T04</code></td><td>UI: `/account` per SC-015</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T05</code></td><td>Cache invalidation hook on profile edit</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01, E03-Th02-S01-T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E02-Th03-S01-T06</code></td><td>Tests: TC-FUNC-023, TC-NEG-017, TC-SEC-002, TC-FUNC-036</td><td><span style="font-size:12px;color:var(--muted);">E02-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T01..T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T01</code></td><td>`tools` + `taxonomy` table migrations</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T02</code></td><td>Curate `data/tools.json` with ≥40 tools</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>human</td><td><code>human</code></td><td>1d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T03</code></td><td>Seed loader script `app.seed`</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T04</code></td><td>Hook seed to deploy step on Render</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>human</td><td><code>claude-code</code></td><td>0.25d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T05</code></td><td>API: `GET /api/tools/{slug}`</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th01-S01-T06</code></td><td>Tests: TC-FUNC-017</td><td><span style="font-size:12px;color:var(--muted);">E03-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T03, T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T01</code></td><td>Recommender module: scoring formula</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E03-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T02</code></td><td>Recommender module: candidate pre-filter</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T03</code></td><td>Recommender module: BR-7 variety dedupe</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T04</code></td><td>Redis cache wrapper (Upstash REST)</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E01-Th02-S01-T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T05</code></td><td>API: `GET /api/recommendations?limit=N`</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T06</code></td><td>Rationale generator (&quot;Why this — for YOU&quot;)</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T07</code></td><td>UI: Dashboard SC-007 layout shell</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>E02-Th01-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T08</code></td><td>UI: Tool card component</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T07</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T09</code></td><td>UI: &quot;Why this?&quot; expand panel</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T08, T06</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T10</code></td><td>Empty state per EMPTY-DASH-01</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T07</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T11</code></td><td>Tests: TC-FUNC-006, TC-NEG-006, TC-INT-001, TC-FUNC-029, TC-FUNC-030, TC-FUNC-033, TC-FUNC-008</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T01..T10</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S01-T12</code></td><td>k6 perf harness for TC-PERF-002</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S02-T01</code></td><td>Visibility-tier ingest (manual editorial flag at v1)</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E03-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S02-T02</code></td><td>Overhyped badge in card + tool detail</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E03-Th02-S01-T08, E04-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E03-Th02-S02-T03</code></td><td>Tests: TC-FUNC-020</td><td><span style="font-size:12px;color:var(--muted);">E03-Th02-S02</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01, T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th01-S01-T01</code></td><td>UI: SC-008 layout w/ sticky right rail</td><td><span style="font-size:12px;color:var(--muted);">E04-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>E03-Th01-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th01-S01-T02</code></td><td>API: `GET /api/tools/{slug}` returns full DTO</td><td><span style="font-size:12px;color:var(--muted);">E04-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E03-Th01-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th01-S01-T03</code></td><td>Tabs: Description / Pricing / Reviews / Alternatives</td><td><span style="font-size:12px;color:var(--muted);">E04-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th01-S01-T04</code></td><td>404 not-found friendly</td><td><span style="font-size:12px;color:var(--muted);">E04-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th01-S01-T05</code></td><td>Tests: TC-FUNC-007, TC-NEG-007</td><td><span style="font-size:12px;color:var(--muted);">E04-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th02-S01-T01</code></td><td>API: `GET /api/compare?slugs=a,b,c,d`</td><td><span style="font-size:12px;color:var(--muted);">E04-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E04-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th02-S01-T02</code></td><td>UI: SC-009 table w/ sticky labels</td><td><span style="font-size:12px;color:var(--muted);">E04-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>E04-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th02-S01-T03</code></td><td>Add-tool picker + remove-column</td><td><span style="font-size:12px;color:var(--muted);">E04-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T02, E05-Th01-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th02-S01-T04</code></td><td>Tests: TC-FUNC-009, TC-NEG-009</td><td><span style="font-size:12px;color:var(--muted);">E04-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th03-S01-T01</code></td><td>`bookmarks` table migration</td><td><span style="font-size:12px;color:var(--muted);">E04-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.1d</td><td>E03-Th01-S01-T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th03-S01-T02</code></td><td>API: POST/DELETE/GET /api/bookmarks</td><td><span style="font-size:12px;color:var(--muted);">E04-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th03-S01-T03</code></td><td>UI: Bookmark icon in card + tool detail</td><td><span style="font-size:12px;color:var(--muted);">E04-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T02, E03-Th02-S01-T08</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th03-S01-T04</code></td><td>UI: /bookmarks page per SC-014</td><td><span style="font-size:12px;color:var(--muted);">E04-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E04-Th03-S01-T05</code></td><td>Tests: TC-FUNC-014, TC-NEG-013</td><td><span style="font-size:12px;color:var(--muted);">E04-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01..T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T01</code></td><td>Typesense schema + mapping for tools</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E03-Th01-S01-T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T02</code></td><td>Indexer job: sync Postgres → Typesense</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T03</code></td><td>API: `GET /api/search?q=&amp;filters=…`</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T04</code></td><td>UI: Top-bar search input w/ debounced typeahead</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T05</code></td><td>UI: /search results page per SC-010</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th01-S01-T06</code></td><td>Tests: TC-FUNC-016, TC-NEG-014, TC-PERF-003</td><td><span style="font-size:12px;color:var(--muted);">E05-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T01</code></td><td>Curate `data/collections.json` (≥8 + per-role stack)</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>human</td><td><code>human</code></td><td>1d</td><td>E03-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T02</code></td><td>`collections` table + seed loader</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T03</code></td><td>API: `GET /api/collections` and `/api/collections/{slug}`</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T04</code></td><td>UI: /collections per SC-011</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T05</code></td><td>UI: /collections/{slug} per SC-012</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th02-S01-T06</code></td><td>Tests: TC-FUNC-010, TC-NEG-010, TC-FUNC-011</td><td><span style="font-size:12px;color:var(--muted);">E05-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th03-S01-T01</code></td><td>`news_items` migration + seed loader</td><td><span style="font-size:12px;color:var(--muted);">E05-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th03-S01-T02</code></td><td>API: `GET /api/news?cursor=`</td><td><span style="font-size:12px;color:var(--muted);">E05-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th03-S01-T03</code></td><td>UI: /news per SC-013</td><td><span style="font-size:12px;color:var(--muted);">E05-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E05-Th03-S01-T04</code></td><td>Tests: TC-FUNC-015</td><td><span style="font-size:12px;color:var(--muted);">E05-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01..T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T01</code></td><td>`reviews` table migration</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th01-S01-T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T02</code></td><td>API: POST /api/reviews + GET list per slug</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T03</code></td><td>Banned-word seed list</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>human</td><td><code>human</code></td><td>0.25d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T04</code></td><td>UI: Review modal SC-016</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T05</code></td><td>UI: Reviews tab on tool detail</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E04-Th01-S01-T03, T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th01-S01-T06</code></td><td>Tests: TC-FUNC-013, TC-NEG-012, TC-FUNC-035, TC-NEG-018</td><td><span style="font-size:12px;color:var(--muted);">E06-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01..T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T01</code></td><td>LLM client abstraction</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E01-Th02-S01-T06</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T02</code></td><td>System prompt template w/ catalog summary + user profile</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T03</code></td><td>Rate-limit middleware (per-user/hour, per-IP/min)</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E03-Th02-S01-T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T04</code></td><td>$-cap circuit breaker (NFR-14)</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>T03</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T05</code></td><td>API: `POST /api/assistant` with SSE streaming</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T01..T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T06</code></td><td>UI: SC-017 floating launcher + side panel</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T07</code></td><td>Suggested-prompt chips per role</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T06</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E06-Th02-S01-T08</code></td><td>Tests: TC-FUNC-012, TC-NEG-011, TC-INT-002, TC-PERF-004, TC-FUNC-028, TC-INT-003</td><td><span style="font-size:12px;color:var(--muted);">E06-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>T01..T07</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th01-S01-T01</code></td><td>Theme toggle in avatar menu + system-pref detect</td><td><span style="font-size:12px;color:var(--muted);">E07-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E02-Th03-S01-T04</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th01-S01-T02</code></td><td>Audit + fix dark-mode token use across components</td><td><span style="font-size:12px;color:var(--muted);">E07-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>(after E03-E06 land)</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th01-S01-T03</code></td><td>Mobile QA pass — onboarding through SC-016 at 320–420px</td><td><span style="font-size:12px;color:var(--muted);">E07-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>(after E03-E06)</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th01-S01-T04</code></td><td>Visual diff harness for TC-VIS-*</td><td><span style="font-size:12px;color:var(--muted);">E07-Th01-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T02</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T01</code></td><td>axe-core CI gate + fix violations</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>(after E03-E06)</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T02</code></td><td>OG + JSON-LD on tool detail and collection pages</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>E04-Th01-S01-T01, E05-Th02-S01-T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T03</code></td><td>CSP + security headers on Next.js + FastAPI</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.5d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T04</code></td><td>Sentry release + source maps + user context</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>E01-Th02-S01-T06</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T05</code></td><td>Privacy + Terms + About static pages</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>human</td><td><code>claude-code</code></td><td>0.5d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th02-S01-T06</code></td><td>Tests: TC-SEC-003..007, TC-FUNC-024, TC-FUNC-025, TC-FUNC-027</td><td><span style="font-size:12px;color:var(--muted);">E07-Th02-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.75d</td><td>T01..T05</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th03-S01-T01</code></td><td>UI: SC-001 hero + how-it-works + footer</td><td><span style="font-size:12px;color:var(--muted);">E07-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>1d</td><td>—</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th03-S01-T02</code></td><td>UI: SC-018 404 / 500 pages</td><td><span style="font-size:12px;color:var(--muted);">E07-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr><tr data-status="not_started"><td><code>E07-Th03-S01-T03</code></td><td>Tests: TC-FUNC-001, TC-NEG-001</td><td><span style="font-size:12px;color:var(--muted);">E07-Th03-S01</span></td><td>claude-code</td><td><code>claude-code</code></td><td>0.25d</td><td>T01</td><td><span class="pill not_started">not_started</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 5 — TESTS -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-tests" data-title="Tests">
+  <h2 class="section"><span class="pip"></span>Test cases</h2>
+
+  <div class="grid cols-2" style="margin-bottom: 18px;">
+    <div class="card elev">
+      <h3 style="margin-top:0;">Pass / fail breakdown</h3>
+      <div style="display:flex;align-items:center;gap:24px;">
+  <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 110.0,110.0 L 110.00,4.00 A 106.0,106.0 0 1 1 110.00,4.00 Z" fill="#cbd5e1" stroke="white" stroke-width="2"/>
+  </svg>
+  <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#10b981;opacity:0.4;"></span>Pass <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#ef4444;opacity:0.4;"></span>Fail <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;opacity:0.4;"></span>Flaky <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="width:10px;height:10px;border-radius:2px;background:#cbd5e1;"></span>Not run <span style="margin-left:auto;font-variant-numeric:tabular-nums;color:#475569;">83 (100%)</span></div>
+  </div>
+</div>
+    </div>
+    <div class="card elev">
+      <h3 style="margin-top:0;">Coverage</h3>
+      <div class="grid cols-2">
+        <div class="stat-card success"><div class="label">Passing</div><div class="value">0</div></div>
+        <div class="stat-card danger"><div class="label">Failing</div><div class="value">0</div></div>
+        <div class="stat-card warning"><div class="label">Flaky</div><div class="value">0</div></div>
+        <div class="stat-card"><div class="label">Not run</div><div class="value">83</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card elev">
+    <div class="filters">
+      <span class="chip active" data-filter="all">All</span>
+      <span class="chip" data-filter="pass">Passing</span>
+      <span class="chip" data-filter="fail">Failing</span>
+      <span class="chip" data-filter="flaky">Flaky</span>
+      <span class="chip" data-filter="not_run">Not run</span>
+    </div>
+    <table id="tests-table">
+      <thead><tr>
+        <th>TC ID</th><th>Title</th><th>Type</th><th>Requirement</th><th>Priority</th><th>Status</th>
+      </tr></thead>
+      <tbody>
+        <tr data-status="not_run"><td><code>TC-FUNC-001</code></td><td>Landing page renders with primary CTA → /login</td><td>functional</td><td>FR-1</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-001</code></td><td>Landing page does NOT redirect to login</td><td>negative</td><td>FR-1</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-001</code></td><td>Landing matches Figma SC-001 (light + dark, desktop + mobile)</td><td>visual</td><td>FR-1</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-002</code></td><td>Onboarding step 1 shows 14 department cards</td><td>functional</td><td>FR-2</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-002</code></td><td>Unauthenticated /onboarding redirects to /login</td><td>negative</td><td>FR-2</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-002</code></td><td>Onboarding step 1 matches Figma SC-003</td><td>visual</td><td>FR-2</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-003</code></td><td>Onboarding step 2 shows roles scoped to chosen department</td><td>functional</td><td>FR-3</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-003</code></td><td>Step 2 without step 1 redirects back</td><td>negative</td><td>FR-3</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-003</code></td><td>Step 2 matches Figma SC-004</td><td>visual</td><td>FR-3</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-004</code></td><td>Step 3 multi-select tasks accepts ≥1 chip</td><td>functional</td><td>FR-4</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-004</code></td><td>Step 3 with zero selections cannot continue</td><td>negative</td><td>FR-4</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-004</code></td><td>Step 3 matches Figma SC-005</td><td>visual</td><td>FR-4</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-005</code></td><td>Step 4 priorities submission writes Profile</td><td>functional</td><td>FR-5</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-005</code></td><td>Step 4 with zero priorities rejected</td><td>negative</td><td>FR-5</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-005</code></td><td>Step 4 matches Figma SC-006</td><td>visual</td><td>FR-5</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-006</code></td><td>Dashboard renders ≥6 ranked tool cards</td><td>functional</td><td>FR-6</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-006</code></td><td>Dashboard without profile redirects to onboarding</td><td>negative</td><td>FR-6</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-006</code></td><td>Dashboard matches Figma SC-007</td><td>visual</td><td>FR-6</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-INT-001</code></td><td>Recommender pipeline end-to-end (DB → score → cache → response)</td><td>integration</td><td>FR-6</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-007</code></td><td>Tool detail page renders all fields</td><td>functional</td><td>FR-7</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-007</code></td><td>Unknown tool slug returns 404</td><td>negative</td><td>FR-7</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-007</code></td><td>Tool detail matches Figma SC-008</td><td>visual</td><td>FR-7</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-008</code></td><td>&quot;Why this?&quot; panel shows match breakdown</td><td>functional</td><td>FR-8</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-008</code></td><td>&quot;Why this?&quot; with no profile cannot render</td><td>negative</td><td>FR-8</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-009</code></td><td>Compare 3 tools renders aligned table</td><td>functional</td><td>FR-9</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-009</code></td><td>Compare with 5 tools rejects</td><td>negative</td><td>FR-9</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-008</code></td><td>Compare matches Figma SC-009</td><td>visual</td><td>FR-9</td><td>P2</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-010</code></td><td>Collections index renders ≥8 collections</td><td>functional</td><td>FR-10</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-010</code></td><td>Unauthenticated /collections redirects to login</td><td>negative</td><td>FR-10</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-011</code></td><td>Workflow stack collection for PM returns 4–6 tools</td><td>functional</td><td>FR-11</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-012</code></td><td>AI assistant streams a response within 6s</td><td>functional</td><td>FR-12</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-011</code></td><td>Assistant without auth returns 401</td><td>negative</td><td>FR-12</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-INT-002</code></td><td>Anthropic primary fails → OpenAI fallback succeeds</td><td>integration</td><td>FR-12</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-013</code></td><td>Posting a valid review persists and shows up</td><td>functional</td><td>FR-13</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-012</code></td><td>Anonymous cannot post review</td><td>negative</td><td>FR-13</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-014</code></td><td>Bookmark toggle persists across sessions</td><td>functional</td><td>FR-14</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-013</code></td><td>Bookmark on unknown slug rejected</td><td>negative</td><td>FR-14</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-015</code></td><td>News feed renders reverse-chronological items</td><td>functional</td><td>FR-15</td><td>P2</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-016</code></td><td>Typeahead returns ranked Typesense results</td><td>functional</td><td>FR-16</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-014</code></td><td>Empty query returns empty result, not error</td><td>negative</td><td>FR-16</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-017</code></td><td>Editing data/tools.json + reseed reflects in catalog</td><td>functional</td><td>FR-17</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-018</code></td><td>Toggling theme rerenders without flash</td><td>functional</td><td>FR-18</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-009</code></td><td>Dark mode parity for SC-007 / SC-008 / SC-015</td><td>visual</td><td>FR-18</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-019</code></td><td>Onboarding works at 320px viewport</td><td>functional</td><td>FR-19</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-010</code></td><td>Mobile snapshots for primary flows</td><td>visual</td><td>FR-19</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-020</code></td><td>&quot;Overhyped&quot; badge appears when Trust&lt;60 &amp; visibility top-decile</td><td>functional</td><td>FR-20, BR-4</td><td>P2</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-021</code></td><td>Login via Google OAuth lands at /onboarding (no profile)</td><td>functional</td><td>FR-21</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-015</code></td><td>Magic-link with expired token rejected</td><td>negative</td><td>FR-21</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-016</code></td><td>Cancelled OAuth returns to /login with notice</td><td>negative</td><td>FR-21</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-VIS-011</code></td><td>Login matches Figma SC-002</td><td>visual</td><td>FR-21</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-022</code></td><td>Session persists 30 days (rolling)</td><td>functional</td><td>FR-22</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-001</code></td><td>Session cookie is HttpOnly+Secure+SameSite=Lax</td><td>security</td><td>FR-22, NFR-15</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-023</code></td><td>Editing profile triggers re-rank, no re-onboarding (BR-10)</td><td>functional</td><td>FR-23</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-017</code></td><td>Editing another user&#x27;s profile rejected</td><td>negative</td><td>FR-23</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-002</code></td><td>Account deletion clears all PII within 30d</td><td>security</td><td>FR-23, NFR-8</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-PERF-001</code></td><td>p95 page load &lt; 2s on consumer broadband</td><td>performance</td><td>NFR-1</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-PERF-002</code></td><td>p95 recommendation API &lt; 600ms</td><td>performance</td><td>NFR-2</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-PERF-003</code></td><td>p95 search typeahead &lt; 200ms</td><td>performance</td><td>NFR-3, FR-16</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-PERF-004</code></td><td>AI assistant first-token &lt;1.5s, total p95 &lt;6s</td><td>performance</td><td>NFR-4</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-003</code></td><td>All endpoints HTTPS; CSP headers present; OWASP baseline</td><td>security</td><td>NFR-6</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-004</code></td><td>Rate limits enforced (assistant 20/h, reviews 5/d, login 5/min/IP)</td><td>security</td><td>NFR-7</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-005</code></td><td>GDPR delete cascades all PII</td><td>security</td><td>NFR-8</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-006</code></td><td>Magic-link TTL ≤15min</td><td>security</td><td>NFR-15</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-007</code></td><td>Failed-login rate limit 5/min/IP</td><td>security</td><td>NFR-15</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-024</code></td><td>axe-core scan passes on primary flows</td><td>functional</td><td>NFR-10</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-025</code></td><td>Tool &amp; collection pages have OpenGraph + JSON-LD</td><td>functional</td><td>NFR-11</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-026</code></td><td>All visible strings come from i18n catalog</td><td>functional</td><td>NFR-12</td><td>P2</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-027</code></td><td>Sentry captures a thrown error with user context</td><td>functional</td><td>NFR-13</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-028</code></td><td>LLM $-cap circuit breaker trips at $5/day</td><td>functional</td><td>NFR-14, COST-01</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-INT-003</code></td><td>Cap reset at midnight UTC</td><td>integration</td><td>NFR-14</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-029</code></td><td>Score formula matches spec</td><td>functional</td><td>BR-1</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-030</code></td><td>Tools with score &lt; 0.15 dropped from recs</td><td>functional</td><td>BR-2</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-031</code></td><td>Trust composition matches spec (25/35/15/25)</td><td>functional</td><td>BR-3</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-032</code></td><td>Tool page exposes methodology + last-reviewed date</td><td>functional</td><td>BR-5</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-033</code></td><td>Top 6 has at most one tool per category</td><td>functional</td><td>BR-7</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-034</code></td><td>Tool with &gt;50% price increase floors pricing-fairness at 0.5</td><td>functional</td><td>BR-8</td><td>P2</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-035</code></td><td>Review under 20 chars rejected</td><td>functional</td><td>BR-9</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-NEG-018</code></td><td>Review with banned word rejected</td><td>negative</td><td>BR-9</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-FUNC-036</code></td><td>Edit profile re-ranks dashboard, no re-onboarding</td><td>functional</td><td>BR-10, FR-23</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-SEC-008</code></td><td>All non-public routes redirect anonymous to /login?next=</td><td>security</td><td>BR-11, FR-21</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-E2E-001</code></td><td>First-time login → onboarding → first dashboard</td><td>end-to-end</td><td>architecture §5a</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-E2E-002</code></td><td>Returning user dashboard hits cache</td><td>end-to-end</td><td>architecture §5b</td><td>P0</td><td><span class="pill not_run">not_run</span></td></tr><tr data-status="not_run"><td><code>TC-E2E-003</code></td><td>Assistant question end-to-end with mention link</td><td>end-to-end</td><td>architecture §5c</td><td>P1</td><td><span class="pill not_run">not_run</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 6 — CHANGE REQUESTS -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-crs" data-title="CRs">
+  <h2 class="section"><span class="pip"></span>Change Requests</h2>
+
+  <div class="grid cols-2" style="margin-bottom: 18px;">
+    <div class="card elev">
+      <h3 style="margin-top:0;">By status</h3>
+      <div style="display:flex;align-items:center;gap:24px;">
+  <svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 110.0,110.0 L 110.00,4.00 A 106.0,106.0 0 1 1 110.00,4.00 Z" fill="#10b981" stroke="white" stroke-width="2"/>
+  </svg>
+  <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#0ea5e9;opacity:0.4;"></span>Proposed <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#ec4899;opacity:0.4;"></span>Scoped <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#94a3b8;"><span style="width:10px;height:10px;border-radius:2px;background:#f59e0b;opacity:0.4;"></span>In development <span style="margin-left:auto;font-variant-numeric:tabular-nums;">0</span></div><div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="width:10px;height:10px;border-radius:2px;background:#10b981;"></span>Closed <span style="margin-left:auto;font-variant-numeric:tabular-nums;color:#475569;">3 (100%)</span></div>
+  </div>
+</div>
+    </div>
+    <div class="card elev stat-card primary">
+      <div class="label">Open + closed</div>
+      <div class="value">0 / 3</div>
+      <div class="sub" style="margin-top: 6px;">0 active · 3 sealed</div>
+    </div>
+  </div>
+
+  <div class="card elev">
+    <h3 style="margin:14px 0 8px;">Closed (3)</h3>
+<div style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:white;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <code style="font-weight:600;">CR-001</code>
+    <span class="pill enhancement">enhancement</span>
+    <span class="pill closed">closed</span>
+    <strong style="font-size:14px;">Login required before onboarding (auth-first model)</strong>
+  </div>
+  <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+    Scope: <code>00_kb, 01_brs</code> · Opened 2026-06-09 17:42 (2d ago) · By Cowork 3P
+  </div>
+</div>
+
+<div style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:white;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <code style="font-weight:600;">CR-002</code>
+    <span class="pill enhancement">enhancement</span>
+    <span class="pill closed">closed</span>
+    <strong style="font-size:14px;">Adopt &#x27;AI Editorial&#x27; brand + mobile-first bottom-tab IA from Stitch designs</strong>
+  </div>
+  <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+    Scope: <code>00_kb, 01_brs, 02a_screens, 03a_designer_prompts</code> · Opened 2026-06-11 08:35 (0d ago) · By Cowork 3P
+  </div>
+</div>
+
+<div style="padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:white;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <code style="font-weight:600;">CR-003</code>
+    <span class="pill enhancement">enhancement</span>
+    <span class="pill closed">closed</span>
+    <strong style="font-size:14px;">Adopt second Stitch design pack — 7 new screens + 2 refreshes</strong>
+  </div>
+  <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">
+    Scope: <code>04a_design</code> · Opened 2026-06-11 10:54 (0d ago) · By Cowork 3P
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 7 — RELEASES -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-releases" data-title="Releases">
+  <h2 class="section"><span class="pip"></span>Releases &amp; versioning</h2>
+
+  <div class="card elev">
+    <div class="empty"><div class="ico">🚀</div>No releases published yet — run <code>/release-freeze --version v1.0.0</code> to ship the first one.</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TAB 8 — TIMELINE -->
+<!-- ============================================================ -->
+<section class="tab-panel" id="tab-timeline" data-title="Timeline">
+  <h2 class="section"><span class="pip"></span>Project timeline</h2>
+
+  <div class="card elev">
+    <h3 style="margin-top:0;">Phase Gantt</h3>
+    
+<div class="gantt-row">
+  <div class="name">Knowledge Base <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:0.0%; width:94.4%;"></div>
+  </div>
+  <div class="duration">1d 15h</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">BRS <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:0.8%; width:93.6%;"></div>
+  </div>
+  <div class="duration">1d 15h</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Screens (Design Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:2.2%; width:92.2%;"></div>
+  </div>
+  <div class="duration">1d 14h</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Architecture (Build Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:1.6%; width:1.5%;"></div>
+  </div>
+  <div class="duration">6m</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Designer Prompts (Design Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:2.3%; width:92.2%;"></div>
+  </div>
+  <div class="duration">1d 14h</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Test Cases (Build Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:3.2%; width:1.5%;"></div>
+  </div>
+  <div class="duration">5m</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Design (Design Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:94.5%; width:5.4%;"></div>
+  </div>
+  <div class="duration">2h 16m</div>
+</div>
+
+<div class="gantt-row">
+  <div class="name">Task Breakdown (Build Thread) <span class="pill frozen">frozen</span></div>
+  <div class="bar-track">
+    <div class="bar frozen" style="left:3.4%; width:96.6%;"></div>
+  </div>
+  <div class="duration">1d 16h</div>
+</div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="f">
+  Generated by <code>render_dashboard.py</code> from <code>_status/status.json</code>, <code>_status/events.jsonl</code>, and the project artifacts.
+  Refresh by re-running <code>/dashboard</code>. Self-contained — no internet required.
+</footer>
+
+<script id="tab-counts" type="application/json">{"Overview": null, "Phases": {"n": 8}, "Stories": {"n": 21}, "Tasks": {"n": 118}, "Tests": {"n": 83}, "CRs": {"n": 3, "cls": ""}, "Releases": null}</script>
+<script>
+(function () {
+  // === Tab switching ===
+  var nav = document.getElementById('tabs');
+  var panels = document.querySelectorAll('section.tab-panel');
+  var countsRaw = document.getElementById('tab-counts');
+  var counts = countsRaw ? JSON.parse(countsRaw.textContent || '{}') : {};
+  panels.forEach(function (p) {
+    var btn = document.createElement('button');
+    var title = p.dataset.title;
+    var label = title;
+    btn.textContent = label;
+    var c = counts[title] || null;
+    if (c !== null && c !== undefined) {
+      var b = document.createElement('span');
+      b.className = 'badge' + (c.cls ? ' ' + c.cls : '');
+      b.textContent = c.n;
+      btn.appendChild(document.createTextNode(' '));
+      btn.appendChild(b);
+    }
+    if (p.classList.contains('active')) btn.classList.add('active');
+    btn.dataset.target = p.id;
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('nav.tabs button').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('section.tab-panel').forEach(function (s) { s.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+    nav.appendChild(btn);
+  });
+
+  // === Filter chips ===
+  document.querySelectorAll('.filters').forEach(function (filterRow) {
+    var table = filterRow.parentElement.querySelector('table');
+    if (!table) return;
+    filterRow.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        filterRow.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        var filter = chip.dataset.filter;
+        table.querySelectorAll('tbody tr').forEach(function (tr) {
+          if (filter === 'all') { tr.style.display = ''; return; }
+          tr.style.display = (tr.dataset.status === filter) ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  // === Sortable tables ===
+  document.querySelectorAll('th').forEach(function (th, idx) {
+    th.addEventListener('click', function () {
+      var table = th.closest('table');
+      var col = Array.prototype.indexOf.call(th.parentNode.children, th);
+      var asc = !th.classList.contains('sort-asc');
+      table.querySelectorAll('th').forEach(function (h) { h.classList.remove('sort-asc', 'sort-desc'); });
+      th.classList.add(asc ? 'sort-asc' : 'sort-desc');
+      var rows = Array.from(table.querySelectorAll('tbody tr'));
+      rows.sort(function (a, b) {
+        var av = (a.children[col].textContent || '').trim();
+        var bv = (b.children[col].textContent || '').trim();
+        var an = parseFloat(av), bn = parseFloat(bv);
+        var cmp = (!isNaN(an) && !isNaN(bn)) ? an - bn : av.localeCompare(bv);
+        return asc ? cmp : -cmp;
+      });
+      var tbody = table.querySelector('tbody');
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

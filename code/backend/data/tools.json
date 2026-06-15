@@ -1,0 +1,44 @@
+{
+  "$schema_version": 1,
+  "_note": "Stub fixture for dev/tests. Real curation is editorial (E03-Th01-S01-T02 [human], >=40 entries). The seed loader upserts by slug so editorial edits to this file roll out cleanly without duplicates.",
+  "items": [
+    {
+      "slug": "cursor",
+      "name": "Cursor",
+      "category": "ide",
+      "description": "AI-first code editor.",
+      "pros": ["fast tab-completion", "deep context window", "free tier"],
+      "cons": ["paid tiers required for power use"],
+      "pricing": {"free": true, "pro_usd_month": 20},
+      "free_tier": true,
+      "roles": ["frontend", "backend", "fullstack"],
+      "tasks": ["coding", "debugging", "refactoring"],
+      "priorities": ["faster_coding", "save_time"],
+      "score_trust": 88,
+      "score_productivity": 92,
+      "score_ease": 85,
+      "alternatives": ["copilot", "windsurf"],
+      "website_url": "https://cursor.com",
+      "visibility_tier": "standard"
+    },
+    {
+      "slug": "copilot",
+      "name": "GitHub Copilot",
+      "category": "ide",
+      "description": "Inline code suggestions in your editor.",
+      "pros": ["IDE-native everywhere", "stable"],
+      "cons": ["weaker on full-file refactors"],
+      "pricing": {"free": false, "pro_usd_month": 10},
+      "free_tier": false,
+      "roles": ["frontend", "backend", "fullstack"],
+      "tasks": ["coding", "debugging"],
+      "priorities": ["faster_coding"],
+      "score_trust": 86,
+      "score_productivity": 84,
+      "score_ease": 90,
+      "alternatives": ["cursor"],
+      "website_url": "https://github.com/features/copilot",
+      "visibility_tier": "standard"
+    }
+  ]
+}

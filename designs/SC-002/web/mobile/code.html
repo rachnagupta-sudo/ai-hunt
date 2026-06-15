@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Editorial | Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .spinner {
+            animation: rotate 2s linear infinite;
+        }
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+        .auth-card-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "bg-muted-dark": "#111114",
+                "on-surface": "#131b2e",
+                "success": "#16A34A",
+                "tertiary-fixed": "#ffdbcc",
+                "tertiary-container": "#a44100",
+                "primary": "#3525cd",
+                "outline": "#777587",
+                "border-light": "#E5E7EB",
+                "surface-dim": "#d2d9f4",
+                "inverse-surface": "#283044",
+                "secondary": "#4953bc",
+                "on-tertiary": "#ffffff",
+                "surface-bright": "#faf8ff",
+                "text-subtle-light": "#94A3B8",
+                "secondary-container": "#8792fe",
+                "surface-variant": "#dae2fd",
+                "error": "#DC2626",
+                "bg-muted-light": "#FAFAFA",
+                "surface-container-low": "#f2f3ff",
+                "on-secondary-fixed": "#000767",
+                "on-primary-fixed": "#0f0069",
+                "on-tertiary-fixed": "#351000",
+                "bg-light": "#FFFFFF",
+                "primary-container": "#4f46e5",
+                "on-secondary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "surface": "#faf8ff",
+                "surface-container": "#eaedff",
+                "secondary-fixed": "#e0e0ff",
+                "on-background": "#131b2e",
+                "tertiary-fixed-dim": "#ffb695",
+                "on-tertiary-container": "#ffd2be",
+                "on-surface-variant": "#464555",
+                "text-muted-light": "#475569",
+                "on-secondary-container": "#17228f",
+                "bg-dark": "#0A0A0B",
+                "border-dark": "#1F2128",
+                "primary-fixed": "#e2dfff",
+                "surface-container-high": "#e2e7ff",
+                "primary-fixed-dim": "#c3c0ff",
+                "text-muted-dark": "#A1A1AA",
+                "on-primary": "#ffffff",
+                "on-error-container": "#93000a",
+                "inverse-on-surface": "#eef0ff",
+                "background": "#faf8ff",
+                "on-secondary-fixed-variant": "#2f3aa3",
+                "tertiary": "#7e3000",
+                "surface-tint": "#4d44e3",
+                "secondary-fixed-dim": "#bdc2ff",
+                "on-primary-fixed-variant": "#3323cc",
+                "text-subtle-dark": "#71717A",
+                "on-tertiary-fixed-variant": "#7b2f00",
+                "error-container": "#ffdad6",
+                "surface-container-highest": "#dae2fd",
+                "on-error": "#ffffff",
+                "text-dark": "#F4F4F5",
+                "on-primary-container": "#dad7ff",
+                "inverse-primary": "#c3c0ff",
+                "warning": "#F59E0B",
+                "outline-variant": "#c7c4d8"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+              },
+              "spacing": {
+                "sm": "8px",
+                "container-max": "1440px",
+                "base": "4px",
+                "lg": "16px",
+                "xxl": "32px",
+                "md": "12px",
+                "xs": "4px",
+                "xl": "24px",
+                "section": "48px"
+              },
+              "fontFamily": {
+                "heading-md": ["Geist Sans"],
+                "display-md": ["Geist Sans"],
+                "display-lg": ["Geist Sans"],
+                "data-mono-sm": ["JetBrains Mono"],
+                "data-mono": ["JetBrains Mono"],
+                "heading-lg": ["Geist Sans"],
+                "body-lg": ["Inter"],
+                "body-sm": ["Inter"],
+                "caption": ["Inter"],
+                "heading-sm": ["Geist Sans"]
+              },
+              "fontSize": {
+                "heading-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "display-md": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "heading-lg": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["16px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                "body-sm": ["14px", {"lineHeight": "1.55", "fontWeight": "400"}],
+                "caption": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-bg-dark text-on-surface dark:text-text-dark min-h-screen font-body-sm transition-colors duration-200">
+<!-- Top AppBar (Simplified for Auth Flow) -->
+<header class="w-full top-0 sticky z-50 bg-surface/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-outline-variant dark:border-border-dark">
+<div class="flex justify-between items-center h-16 px-lg max-w-container-max mx-auto">
+<div class="flex flex-col">
+<span class="font-heading-lg text-heading-lg font-bold tracking-tight text-primary dark:text-primary-fixed">AI Editorial</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors" onclick="toggleTheme()">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-subtle-dark" id="theme-icon">dark_mode</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col items-center justify-center px-lg py-section">
+<!-- Brand Header Section -->
+<div class="text-center mb-xl max-w-[375px]">
+<p class="font-body-sm text-on-surface-variant dark:text-text-muted-dark leading-relaxed">
+                Find the AI tools that earn their place in your day.
+            </p>
+</div>
+<!-- Auth Card Container -->
+<div class="w-full max-w-[375px] bg-bg-light dark:bg-bg-muted-dark border border-outline-variant dark:border-border-dark rounded-xl shadow-sm p-xl auth-card-transition" id="auth-card">
+<!-- Default State: Sign In -->
+<div id="state-default">
+<h2 class="font-heading-md text-heading-md text-on-surface dark:text-text-dark mb-base">Welcome to AI Editorial</h2>
+<p class="font-body-sm text-on-surface-variant dark:text-text-muted-dark mb-xl">Sign in to start hunting tools that work.</p>
+<!-- Social Auth -->
+<div class="flex flex-col gap-sm mb-lg">
+<button class="w-full flex items-center justify-center gap-sm px-lg py-md border border-outline-variant dark:border-border-dark rounded-xl hover:bg-surface-container-low dark:hover:bg-bg-dark transition-all duration-150 active:scale-95 group">
+<img alt="Google" class="w-5 h-5 group-hover:opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUFMeHtwdhKA9xiOUAH3qfmD9TZ4oQo2syZQ9rc2PVxEF4lApx93L6Pcp-SP-Rv0yOOWHYveZznd6aT9X8IK_ngAqWrmpAHpLHbJLx5WM9x0lRXifbuWTUylG115F1WmuQoROOkNMv_ilUJBgaGXfOEjaW9pm_dWsIKebVJL01PlsFet4hhHMdoz7COPLj3IrnAXu6Z13ouERVJQmalb-_C3I3PcJlg4rRD3Fiab0HENS4ZYgaBPR9HHgcal_oSLiMrx8vVg1SBqkU"/>
+<span class="font-body-sm font-semibold">Continue with Google</span>
+</button>
+<button class="w-full flex items-center justify-center gap-sm px-lg py-md border border-outline-variant dark:border-border-dark rounded-xl hover:bg-surface-container-low dark:hover:bg-bg-dark transition-all duration-150 active:scale-95 group">
+<svg class="w-5 h-5 fill-current dark:text-white" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+<span class="font-body-sm font-semibold">Continue with GitHub</span>
+</button>
+</div>
+<!-- Separator -->
+<div class="relative flex items-center mb-lg">
+<div class="flex-grow border-t border-outline-variant dark:border-border-dark"></div>
+<span class="flex-shrink mx-md font-data-mono-sm text-on-surface-variant dark:text-text-subtle-dark uppercase">or</span>
+<div class="flex-grow border-t border-outline-variant dark:border-border-dark"></div>
+</div>
+<!-- Magic Link Form -->
+<form class="space-y-md" id="magic-link-form">
+<div class="space-y-base">
+<input class="w-full px-lg py-md rounded-xl border border-outline-variant dark:border-border-dark bg-surface dark:bg-bg-dark text-on-surface dark:text-text-dark focus:ring-2 focus:ring-primary dark:focus:ring-primary-fixed outline-none transition-all placeholder:text-text-subtle-light dark:placeholder:text-text-subtle-dark" id="email-input" placeholder="you@editorial.io" type="email"/>
+<p class="hidden text-error text-caption font-medium mt-xs" id="error-message">Please enter a valid email address</p>
+</div>
+<button class="w-full bg-primary dark:bg-primary-container text-on-primary dark:text-on-primary-container font-semibold py-md rounded-xl hover:opacity-90 transition-all duration-150 active:scale-[0.98] flex items-center justify-center gap-sm" id="submit-btn" onclick="handleSubmit()" type="button">
+<span id="btn-text">Send magic link</span>
+<span class="hidden material-symbols-outlined spinner text-xl" id="btn-spinner">progress_activity</span>
+</button>
+</form>
+<!-- Footer Disclaimer -->
+<p class="mt-lg text-caption text-on-surface-variant dark:text-text-subtle-dark text-center">
+                    We never sell your data. See our <a class="underline hover:text-primary dark:hover:text-primary-fixed" href="#">privacy policy</a>.
+                </p>
+</div>
+<!-- Magic Link Sent State (Hidden by Default) -->
+<div class="hidden text-center py-lg animate-in fade-in zoom-in duration-300" id="state-success">
+<div class="mb-xl inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-container dark:bg-bg-muted-dark border border-outline-variant dark:border-border-dark">
+<span class="material-symbols-outlined text-4xl text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">mark_email_unread</span>
+</div>
+<h2 class="font-heading-md text-heading-md text-on-surface dark:text-text-dark mb-sm">Check your inbox</h2>
+<p class="font-body-sm text-on-surface-variant dark:text-text-muted-dark mb-xl leading-relaxed">
+                    We sent a magic link to <br/><span class="font-semibold text-on-surface dark:text-text-dark" id="display-email">user@example.com</span>. Click the link to sign in.
+                </p>
+<div class="flex flex-col gap-md">
+<button class="text-caption font-semibold text-primary dark:text-primary-fixed hover:underline" onclick="resetForm()">
+                        Resend magic link
+                    </button>
+<button class="text-caption font-medium text-on-surface-variant dark:text-text-subtle-dark hover:text-on-surface transition-colors" onclick="resetForm()">
+                        Back to sign in
+                    </button>
+</div>
+</div>
+</div>
+<!-- External Links -->
+<footer class="mt-xl flex gap-md font-caption text-on-surface-variant dark:text-text-subtle-dark">
+<a class="hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy</a>
+<span class="opacity-30">·</span>
+<a class="hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms</a>
+<span class="opacity-30">·</span>
+<a class="hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">About</a>
+</footer>
+</main>
+<script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.innerText = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                themeIcon.innerText = 'light_mode';
+            }
+        }
+
+        function validateEmail(email) {
+            return String(email)
+                .toLowerCase()
+                .match(
+                    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+                );
+        }
+
+        function handleSubmit() {
+            const emailInput = document.getElementById('email-input');
+            const errorMessage = document.getElementById('error-message');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const email = emailInput.value;
+
+            // Reset error state
+            emailInput.classList.remove('border-error', 'dark:border-error');
+            errorMessage.classList.add('hidden');
+
+            if (!validateEmail(email)) {
+                // Show Error State
+                emailInput.classList.add('border-error', 'dark:border-error');
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // Submitting State
+            emailInput.disabled = true;
+            emailInput.classList.add('opacity-50');
+            btnText.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            // Simulate API Call
+            setTimeout(() => {
+                showSuccessState(email);
+            }, 1800);
+        }
+
+        function showSuccessState(email) {
+            document.getElementById('state-default').classList.add('hidden');
+            document.getElementById('state-success').classList.remove('hidden');
+            document.getElementById('display-email').innerText = email;
+        }
+
+        function resetForm() {
+            const emailInput = document.getElementById('email-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            document.getElementById('state-success').classList.add('hidden');
+            document.getElementById('state-default').classList.remove('hidden');
+
+            // Reset inputs
+            emailInput.disabled = false;
+            emailInput.classList.remove('opacity-50', 'border-error');
+            emailInput.value = '';
+            btnText.classList.remove('hidden');
+            btnSpinner.classList.add('hidden');
+            submitBtn.disabled = false;
+        }
+
+        // Handle Enter key on input
+        document.getElementById('email-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSubmit();
+            }
+        });
+    </script>
+</body></html>

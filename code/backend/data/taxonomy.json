@@ -1,0 +1,1516 @@
+{
+  "$schema_version": 1,
+  "departments": [
+    {
+      "key": "software_development",
+      "label": "Software Development",
+      "description": "Engineers shipping software, infra, and tooling.",
+      "roles": [
+        {
+          "key": "frontend",
+          "label": "Frontend Engineer",
+          "tasks": [
+            "coding",
+            "debugging",
+            "ui_design",
+            "code_review",
+            "documentation",
+            "research",
+            "writing_tests",
+            "refactoring",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "backend",
+          "label": "Backend Engineer",
+          "tasks": [
+            "coding",
+            "debugging",
+            "code_review",
+            "writing_tests",
+            "refactoring",
+            "documentation",
+            "research",
+            "data_analysis",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "fullstack",
+          "label": "Full-Stack Engineer",
+          "tasks": [
+            "coding",
+            "debugging",
+            "ui_design",
+            "code_review",
+            "writing_tests",
+            "refactoring",
+            "documentation",
+            "research",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "devops",
+          "label": "DevOps / SRE",
+          "tasks": [
+            "scripting",
+            "monitoring",
+            "incident_response",
+            "documentation",
+            "infrastructure_planning",
+            "security_review",
+            "research",
+            "code_review",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "qa",
+          "label": "QA Engineer",
+          "tasks": [
+            "writing_tests",
+            "test_automation",
+            "bug_reporting",
+            "test_planning",
+            "documentation",
+            "research",
+            "code_review",
+            "regression_testing",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "ai_engineer",
+          "label": "AI / ML Engineer",
+          "tasks": [
+            "coding",
+            "data_analysis",
+            "model_training",
+            "research",
+            "experiment_tracking",
+            "documentation",
+            "writing_tests",
+            "code_review",
+            "writing_emails",
+            "meeting_notes"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "project_management",
+      "label": "Project Management",
+      "description": "Coordinators, scrum masters, and program leads.",
+      "roles": [
+        {
+          "key": "project_manager",
+          "label": "Project Manager",
+          "tasks": [
+            "project_planning",
+            "meeting_notes",
+            "writing_emails",
+            "status_reporting",
+            "stakeholder_updates",
+            "risk_tracking",
+            "documentation",
+            "research",
+            "creating_presentations",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "product_manager",
+          "label": "Product Manager",
+          "tasks": [
+            "research",
+            "writing_specs",
+            "creating_presentations",
+            "data_analysis",
+            "user_interviews",
+            "writing_emails",
+            "meeting_notes",
+            "stakeholder_updates",
+            "task_prioritization",
+            "documentation"
+          ]
+        },
+        {
+          "key": "scrum_master",
+          "label": "Scrum Master",
+          "tasks": [
+            "project_planning",
+            "meeting_notes",
+            "writing_emails",
+            "retro_facilitation",
+            "status_reporting",
+            "task_prioritization",
+            "documentation",
+            "stakeholder_updates",
+            "research",
+            "risk_tracking"
+          ]
+        },
+        {
+          "key": "program_manager",
+          "label": "Program Manager",
+          "tasks": [
+            "project_planning",
+            "stakeholder_updates",
+            "writing_emails",
+            "creating_presentations",
+            "status_reporting",
+            "meeting_notes",
+            "research",
+            "documentation",
+            "risk_tracking",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ba",
+          "label": "Business Analyst",
+          "tasks": [
+            "data_analysis",
+            "writing_specs",
+            "research",
+            "documentation",
+            "creating_presentations",
+            "writing_emails",
+            "stakeholder_updates",
+            "meeting_notes",
+            "reporting",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "delivery_lead",
+          "label": "Delivery Lead",
+          "tasks": [
+            "project_planning",
+            "meeting_notes",
+            "writing_emails",
+            "status_reporting",
+            "stakeholder_updates",
+            "risk_tracking",
+            "documentation",
+            "task_prioritization",
+            "research",
+            "creating_presentations"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "marketing",
+      "label": "Marketing",
+      "description": "Brand, growth, content, and lifecycle marketers.",
+      "roles": [
+        {
+          "key": "content_marketer",
+          "label": "Content Marketer",
+          "tasks": [
+            "writing_blog_posts",
+            "social_media_posts",
+            "research",
+            "seo_research",
+            "writing_emails",
+            "creating_presentations",
+            "copywriting",
+            "documentation",
+            "image_generation",
+            "reporting"
+          ]
+        },
+        {
+          "key": "growth_marketer",
+          "label": "Growth Marketer",
+          "tasks": [
+            "data_analysis",
+            "ab_testing",
+            "campaign_planning",
+            "reporting",
+            "writing_emails",
+            "research",
+            "social_media_posts",
+            "copywriting",
+            "creating_presentations",
+            "seo_research"
+          ]
+        },
+        {
+          "key": "brand_marketer",
+          "label": "Brand Marketer",
+          "tasks": [
+            "copywriting",
+            "creating_presentations",
+            "research",
+            "writing_emails",
+            "social_media_posts",
+            "image_generation",
+            "campaign_planning",
+            "reporting",
+            "documentation",
+            "writing_blog_posts"
+          ]
+        },
+        {
+          "key": "seo_specialist",
+          "label": "SEO Specialist",
+          "tasks": [
+            "seo_research",
+            "writing_blog_posts",
+            "data_analysis",
+            "research",
+            "reporting",
+            "writing_emails",
+            "documentation",
+            "copywriting",
+            "creating_presentations",
+            "social_media_posts"
+          ]
+        },
+        {
+          "key": "email_marketer",
+          "label": "Lifecycle / Email Marketer",
+          "tasks": [
+            "writing_emails",
+            "copywriting",
+            "ab_testing",
+            "data_analysis",
+            "campaign_planning",
+            "reporting",
+            "research",
+            "documentation",
+            "social_media_posts",
+            "creating_presentations"
+          ]
+        },
+        {
+          "key": "social_media_manager",
+          "label": "Social Media Manager",
+          "tasks": [
+            "social_media_posts",
+            "image_generation",
+            "video_editing",
+            "copywriting",
+            "research",
+            "reporting",
+            "writing_emails",
+            "campaign_planning",
+            "creating_presentations",
+            "writing_blog_posts"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "design",
+      "label": "Design",
+      "description": "Product, brand, and visual designers.",
+      "roles": [
+        {
+          "key": "ux_designer",
+          "label": "UX Designer",
+          "tasks": [
+            "ui_design",
+            "user_interviews",
+            "research",
+            "writing_specs",
+            "documentation",
+            "creating_presentations",
+            "writing_emails",
+            "meeting_notes",
+            "image_generation",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ui_designer",
+          "label": "UI Designer",
+          "tasks": [
+            "ui_design",
+            "image_generation",
+            "creating_presentations",
+            "research",
+            "documentation",
+            "writing_emails",
+            "meeting_notes",
+            "copywriting",
+            "video_editing",
+            "writing_specs"
+          ]
+        },
+        {
+          "key": "product_designer",
+          "label": "Product Designer",
+          "tasks": [
+            "ui_design",
+            "user_interviews",
+            "writing_specs",
+            "research",
+            "creating_presentations",
+            "documentation",
+            "writing_emails",
+            "meeting_notes",
+            "image_generation",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "brand_designer",
+          "label": "Brand Designer",
+          "tasks": [
+            "image_generation",
+            "ui_design",
+            "creating_presentations",
+            "research",
+            "copywriting",
+            "documentation",
+            "writing_emails",
+            "video_editing",
+            "social_media_posts",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "motion_designer",
+          "label": "Motion Designer",
+          "tasks": [
+            "video_editing",
+            "image_generation",
+            "creating_presentations",
+            "research",
+            "documentation",
+            "writing_emails",
+            "social_media_posts",
+            "ui_design",
+            "copywriting",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "design_researcher",
+          "label": "Design Researcher",
+          "tasks": [
+            "user_interviews",
+            "research",
+            "data_analysis",
+            "documentation",
+            "creating_presentations",
+            "writing_emails",
+            "meeting_notes",
+            "reporting",
+            "writing_specs",
+            "writing_blog_posts"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hr",
+      "label": "HR / People",
+      "description": "Talent, people-ops, and L&D.",
+      "roles": [
+        {
+          "key": "recruiter",
+          "label": "Recruiter",
+          "tasks": [
+            "writing_emails",
+            "screening_resumes",
+            "interview_prep",
+            "research",
+            "scheduling",
+            "documentation",
+            "reporting",
+            "writing_job_descriptions",
+            "meeting_notes",
+            "social_media_posts"
+          ]
+        },
+        {
+          "key": "hrbp",
+          "label": "HR Business Partner",
+          "tasks": [
+            "writing_emails",
+            "documentation",
+            "meeting_notes",
+            "policy_drafting",
+            "creating_presentations",
+            "reporting",
+            "research",
+            "data_analysis",
+            "performance_review_writing",
+            "scheduling"
+          ]
+        },
+        {
+          "key": "people_ops",
+          "label": "People Operations",
+          "tasks": [
+            "documentation",
+            "writing_emails",
+            "scheduling",
+            "policy_drafting",
+            "reporting",
+            "data_analysis",
+            "creating_presentations",
+            "meeting_notes",
+            "research",
+            "performance_review_writing"
+          ]
+        },
+        {
+          "key": "ld_specialist",
+          "label": "L&D Specialist",
+          "tasks": [
+            "writing_blog_posts",
+            "creating_presentations",
+            "documentation",
+            "research",
+            "video_editing",
+            "writing_emails",
+            "meeting_notes",
+            "copywriting",
+            "image_generation",
+            "reporting"
+          ]
+        },
+        {
+          "key": "hr_generalist",
+          "label": "HR Generalist",
+          "tasks": [
+            "writing_emails",
+            "documentation",
+            "policy_drafting",
+            "scheduling",
+            "meeting_notes",
+            "creating_presentations",
+            "research",
+            "performance_review_writing",
+            "reporting",
+            "writing_job_descriptions"
+          ]
+        },
+        {
+          "key": "comp_benefits",
+          "label": "Compensation & Benefits",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "documentation",
+            "writing_emails",
+            "research",
+            "creating_presentations",
+            "meeting_notes",
+            "policy_drafting",
+            "scheduling",
+            "performance_review_writing"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "finance",
+      "label": "Finance",
+      "description": "Accounting, FP&A, and treasury.",
+      "roles": [
+        {
+          "key": "fpa_analyst",
+          "label": "FP&A Analyst",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "creating_presentations",
+            "research",
+            "documentation",
+            "writing_emails",
+            "meeting_notes",
+            "forecasting",
+            "spreadsheet_modeling",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "accountant",
+          "label": "Accountant",
+          "tasks": [
+            "spreadsheet_modeling",
+            "reporting",
+            "data_analysis",
+            "documentation",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "policy_drafting",
+            "creating_presentations",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "controller",
+          "label": "Controller",
+          "tasks": [
+            "reporting",
+            "data_analysis",
+            "documentation",
+            "creating_presentations",
+            "writing_emails",
+            "meeting_notes",
+            "policy_drafting",
+            "spreadsheet_modeling",
+            "research",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "treasury",
+          "label": "Treasury",
+          "tasks": [
+            "data_analysis",
+            "spreadsheet_modeling",
+            "reporting",
+            "research",
+            "writing_emails",
+            "documentation",
+            "creating_presentations",
+            "meeting_notes",
+            "policy_drafting",
+            "forecasting"
+          ]
+        },
+        {
+          "key": "tax",
+          "label": "Tax Specialist",
+          "tasks": [
+            "research",
+            "documentation",
+            "writing_emails",
+            "data_analysis",
+            "spreadsheet_modeling",
+            "reporting",
+            "creating_presentations",
+            "meeting_notes",
+            "policy_drafting",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "finance_ops",
+          "label": "Finance Operations",
+          "tasks": [
+            "spreadsheet_modeling",
+            "data_analysis",
+            "reporting",
+            "documentation",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "policy_drafting",
+            "task_prioritization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sales",
+      "label": "Sales",
+      "description": "AEs, SDRs, RevOps, and customer-success-adjacent.",
+      "roles": [
+        {
+          "key": "ae",
+          "label": "Account Executive",
+          "tasks": [
+            "writing_emails",
+            "creating_presentations",
+            "research",
+            "meeting_notes",
+            "call_summaries",
+            "proposal_writing",
+            "documentation",
+            "scheduling",
+            "reporting",
+            "data_analysis"
+          ]
+        },
+        {
+          "key": "sdr",
+          "label": "SDR / BDR",
+          "tasks": [
+            "writing_emails",
+            "research",
+            "scheduling",
+            "social_media_posts",
+            "meeting_notes",
+            "reporting",
+            "documentation",
+            "copywriting",
+            "call_summaries",
+            "data_analysis"
+          ]
+        },
+        {
+          "key": "sales_engineer",
+          "label": "Sales Engineer",
+          "tasks": [
+            "creating_presentations",
+            "writing_specs",
+            "documentation",
+            "research",
+            "writing_emails",
+            "proposal_writing",
+            "meeting_notes",
+            "call_summaries",
+            "image_generation",
+            "data_analysis"
+          ]
+        },
+        {
+          "key": "account_manager",
+          "label": "Account Manager",
+          "tasks": [
+            "writing_emails",
+            "meeting_notes",
+            "creating_presentations",
+            "research",
+            "scheduling",
+            "call_summaries",
+            "documentation",
+            "reporting",
+            "data_analysis",
+            "proposal_writing"
+          ]
+        },
+        {
+          "key": "revops",
+          "label": "RevOps",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "spreadsheet_modeling",
+            "documentation",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "forecasting",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "sales_manager",
+          "label": "Sales Manager",
+          "tasks": [
+            "meeting_notes",
+            "writing_emails",
+            "creating_presentations",
+            "data_analysis",
+            "reporting",
+            "research",
+            "documentation",
+            "task_prioritization",
+            "call_summaries",
+            "scheduling"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "operations",
+      "label": "Operations",
+      "description": "Business ops, supply chain, and program ops.",
+      "roles": [
+        {
+          "key": "business_ops",
+          "label": "Business Operations",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "documentation",
+            "research",
+            "writing_emails",
+            "creating_presentations",
+            "meeting_notes",
+            "task_prioritization",
+            "spreadsheet_modeling",
+            "policy_drafting"
+          ]
+        },
+        {
+          "key": "supply_chain",
+          "label": "Supply Chain",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "spreadsheet_modeling",
+            "documentation",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "forecasting",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ops_analyst",
+          "label": "Operations Analyst",
+          "tasks": [
+            "data_analysis",
+            "reporting",
+            "spreadsheet_modeling",
+            "documentation",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "forecasting",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ops_manager",
+          "label": "Operations Manager",
+          "tasks": [
+            "meeting_notes",
+            "writing_emails",
+            "creating_presentations",
+            "data_analysis",
+            "reporting",
+            "research",
+            "documentation",
+            "task_prioritization",
+            "policy_drafting",
+            "scheduling"
+          ]
+        },
+        {
+          "key": "facilities",
+          "label": "Facilities / Workplace",
+          "tasks": [
+            "scheduling",
+            "writing_emails",
+            "documentation",
+            "research",
+            "reporting",
+            "policy_drafting",
+            "meeting_notes",
+            "creating_presentations",
+            "data_analysis",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ops_program_lead",
+          "label": "Ops Program Lead",
+          "tasks": [
+            "project_planning",
+            "data_analysis",
+            "reporting",
+            "writing_emails",
+            "creating_presentations",
+            "research",
+            "documentation",
+            "meeting_notes",
+            "stakeholder_updates",
+            "task_prioritization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "content_creation",
+      "label": "Content Creation",
+      "description": "Independent creators across video, audio, writing, art.",
+      "roles": [
+        {
+          "key": "writer",
+          "label": "Writer",
+          "tasks": [
+            "writing_blog_posts",
+            "copywriting",
+            "research",
+            "writing_emails",
+            "social_media_posts",
+            "documentation",
+            "creating_presentations",
+            "image_generation",
+            "video_editing",
+            "reporting"
+          ]
+        },
+        {
+          "key": "video_creator",
+          "label": "Video Creator",
+          "tasks": [
+            "video_editing",
+            "image_generation",
+            "copywriting",
+            "social_media_posts",
+            "research",
+            "writing_emails",
+            "creating_presentations",
+            "writing_blog_posts",
+            "documentation",
+            "reporting"
+          ]
+        },
+        {
+          "key": "podcaster",
+          "label": "Podcaster",
+          "tasks": [
+            "audio_editing",
+            "writing_emails",
+            "research",
+            "social_media_posts",
+            "copywriting",
+            "writing_blog_posts",
+            "documentation",
+            "creating_presentations",
+            "video_editing",
+            "image_generation"
+          ]
+        },
+        {
+          "key": "newsletter_author",
+          "label": "Newsletter Author",
+          "tasks": [
+            "writing_blog_posts",
+            "writing_emails",
+            "copywriting",
+            "research",
+            "social_media_posts",
+            "documentation",
+            "image_generation",
+            "creating_presentations",
+            "video_editing",
+            "reporting"
+          ]
+        },
+        {
+          "key": "illustrator",
+          "label": "Illustrator / Visual Artist",
+          "tasks": [
+            "image_generation",
+            "research",
+            "social_media_posts",
+            "copywriting",
+            "video_editing",
+            "writing_emails",
+            "documentation",
+            "creating_presentations",
+            "writing_blog_posts",
+            "ui_design"
+          ]
+        },
+        {
+          "key": "course_creator",
+          "label": "Course Creator",
+          "tasks": [
+            "video_editing",
+            "writing_blog_posts",
+            "creating_presentations",
+            "documentation",
+            "image_generation",
+            "research",
+            "writing_emails",
+            "copywriting",
+            "social_media_posts",
+            "audio_editing"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "customer_support",
+      "label": "Customer Support",
+      "description": "Front-line CX, technical support, and CS managers.",
+      "roles": [
+        {
+          "key": "support_agent",
+          "label": "Support Agent",
+          "tasks": [
+            "writing_emails",
+            "documentation",
+            "research",
+            "ticket_triage",
+            "meeting_notes",
+            "reporting",
+            "scheduling",
+            "copywriting",
+            "data_analysis",
+            "policy_drafting"
+          ]
+        },
+        {
+          "key": "tech_support",
+          "label": "Technical Support",
+          "tasks": [
+            "writing_emails",
+            "documentation",
+            "research",
+            "debugging",
+            "ticket_triage",
+            "meeting_notes",
+            "reporting",
+            "code_review",
+            "data_analysis",
+            "scripting"
+          ]
+        },
+        {
+          "key": "cs_manager",
+          "label": "Customer Success Manager",
+          "tasks": [
+            "writing_emails",
+            "meeting_notes",
+            "creating_presentations",
+            "research",
+            "scheduling",
+            "data_analysis",
+            "reporting",
+            "documentation",
+            "call_summaries",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "support_lead",
+          "label": "Support Lead",
+          "tasks": [
+            "meeting_notes",
+            "writing_emails",
+            "documentation",
+            "creating_presentations",
+            "data_analysis",
+            "reporting",
+            "research",
+            "policy_drafting",
+            "task_prioritization",
+            "ticket_triage"
+          ]
+        },
+        {
+          "key": "kb_writer",
+          "label": "Knowledge Base Writer",
+          "tasks": [
+            "documentation",
+            "writing_blog_posts",
+            "copywriting",
+            "research",
+            "writing_emails",
+            "image_generation",
+            "video_editing",
+            "creating_presentations",
+            "reporting",
+            "social_media_posts"
+          ]
+        },
+        {
+          "key": "community_manager",
+          "label": "Community Manager",
+          "tasks": [
+            "social_media_posts",
+            "writing_emails",
+            "copywriting",
+            "research",
+            "documentation",
+            "meeting_notes",
+            "creating_presentations",
+            "image_generation",
+            "video_editing",
+            "reporting"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "legal",
+      "label": "Legal",
+      "description": "In-house counsel, paralegals, and compliance.",
+      "roles": [
+        {
+          "key": "in_house_counsel",
+          "label": "In-House Counsel",
+          "tasks": [
+            "contract_review",
+            "research",
+            "writing_emails",
+            "documentation",
+            "policy_drafting",
+            "meeting_notes",
+            "creating_presentations",
+            "reporting",
+            "scheduling",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "paralegal",
+          "label": "Paralegal",
+          "tasks": [
+            "research",
+            "documentation",
+            "writing_emails",
+            "contract_review",
+            "scheduling",
+            "meeting_notes",
+            "reporting",
+            "policy_drafting",
+            "creating_presentations",
+            "data_analysis"
+          ]
+        },
+        {
+          "key": "contracts_manager",
+          "label": "Contracts Manager",
+          "tasks": [
+            "contract_review",
+            "writing_emails",
+            "documentation",
+            "research",
+            "policy_drafting",
+            "meeting_notes",
+            "creating_presentations",
+            "reporting",
+            "scheduling",
+            "data_analysis"
+          ]
+        },
+        {
+          "key": "compliance",
+          "label": "Compliance Officer",
+          "tasks": [
+            "policy_drafting",
+            "research",
+            "documentation",
+            "writing_emails",
+            "meeting_notes",
+            "reporting",
+            "data_analysis",
+            "creating_presentations",
+            "contract_review",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "privacy",
+          "label": "Privacy Counsel",
+          "tasks": [
+            "policy_drafting",
+            "research",
+            "documentation",
+            "writing_emails",
+            "contract_review",
+            "meeting_notes",
+            "creating_presentations",
+            "reporting",
+            "data_analysis",
+            "scheduling"
+          ]
+        },
+        {
+          "key": "legal_ops",
+          "label": "Legal Operations",
+          "tasks": [
+            "documentation",
+            "data_analysis",
+            "reporting",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "policy_drafting",
+            "scheduling",
+            "task_prioritization"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "data_analytics",
+      "label": "Data & Analytics",
+      "description": "Analysts, data scientists, and analytics engineers.",
+      "roles": [
+        {
+          "key": "data_analyst",
+          "label": "Data Analyst",
+          "tasks": [
+            "data_analysis",
+            "spreadsheet_modeling",
+            "reporting",
+            "documentation",
+            "writing_emails",
+            "research",
+            "creating_presentations",
+            "meeting_notes",
+            "ab_testing",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "data_scientist",
+          "label": "Data Scientist",
+          "tasks": [
+            "data_analysis",
+            "model_training",
+            "research",
+            "documentation",
+            "writing_tests",
+            "code_review",
+            "writing_emails",
+            "meeting_notes",
+            "creating_presentations",
+            "experiment_tracking"
+          ]
+        },
+        {
+          "key": "analytics_engineer",
+          "label": "Analytics Engineer",
+          "tasks": [
+            "coding",
+            "data_analysis",
+            "documentation",
+            "code_review",
+            "writing_tests",
+            "research",
+            "writing_emails",
+            "meeting_notes",
+            "refactoring",
+            "creating_presentations"
+          ]
+        },
+        {
+          "key": "ml_researcher",
+          "label": "ML Researcher",
+          "tasks": [
+            "research",
+            "model_training",
+            "data_analysis",
+            "documentation",
+            "writing_blog_posts",
+            "code_review",
+            "writing_tests",
+            "experiment_tracking",
+            "creating_presentations",
+            "meeting_notes"
+          ]
+        },
+        {
+          "key": "bi_developer",
+          "label": "BI Developer",
+          "tasks": [
+            "reporting",
+            "data_analysis",
+            "spreadsheet_modeling",
+            "documentation",
+            "coding",
+            "writing_emails",
+            "research",
+            "meeting_notes",
+            "creating_presentations",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "data_engineer",
+          "label": "Data Engineer",
+          "tasks": [
+            "coding",
+            "debugging",
+            "documentation",
+            "code_review",
+            "writing_tests",
+            "research",
+            "monitoring",
+            "writing_emails",
+            "meeting_notes",
+            "refactoring"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "students",
+      "label": "Students",
+      "description": "Undergrads, grads, and self-learners.",
+      "roles": [
+        {
+          "key": "undergrad",
+          "label": "Undergraduate Student",
+          "tasks": [
+            "research",
+            "writing_essays",
+            "studying",
+            "note_taking",
+            "writing_emails",
+            "creating_presentations",
+            "data_analysis",
+            "documentation",
+            "reading_summarization",
+            "scheduling"
+          ]
+        },
+        {
+          "key": "grad_student",
+          "label": "Graduate Student",
+          "tasks": [
+            "research",
+            "writing_essays",
+            "data_analysis",
+            "writing_blog_posts",
+            "creating_presentations",
+            "writing_emails",
+            "documentation",
+            "studying",
+            "reading_summarization",
+            "code_review"
+          ]
+        },
+        {
+          "key": "phd_student",
+          "label": "PhD Student",
+          "tasks": [
+            "research",
+            "writing_essays",
+            "data_analysis",
+            "model_training",
+            "writing_blog_posts",
+            "creating_presentations",
+            "documentation",
+            "writing_emails",
+            "reading_summarization",
+            "studying"
+          ]
+        },
+        {
+          "key": "bootcamp_learner",
+          "label": "Bootcamp Learner",
+          "tasks": [
+            "studying",
+            "coding",
+            "debugging",
+            "writing_tests",
+            "documentation",
+            "research",
+            "writing_emails",
+            "note_taking",
+            "code_review",
+            "creating_presentations"
+          ]
+        },
+        {
+          "key": "self_learner",
+          "label": "Self-Directed Learner",
+          "tasks": [
+            "studying",
+            "research",
+            "note_taking",
+            "writing_emails",
+            "documentation",
+            "reading_summarization",
+            "creating_presentations",
+            "writing_blog_posts",
+            "data_analysis",
+            "social_media_posts"
+          ]
+        },
+        {
+          "key": "research_assistant",
+          "label": "Research Assistant",
+          "tasks": [
+            "research",
+            "data_analysis",
+            "documentation",
+            "writing_emails",
+            "writing_essays",
+            "reading_summarization",
+            "creating_presentations",
+            "note_taking",
+            "scheduling",
+            "meeting_notes"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "founders",
+      "label": "Founders / Startup Teams",
+      "description": "Founders and early-stage operators wearing every hat.",
+      "roles": [
+        {
+          "key": "ceo",
+          "label": "CEO / Founder",
+          "tasks": [
+            "writing_emails",
+            "creating_presentations",
+            "research",
+            "writing_blog_posts",
+            "data_analysis",
+            "meeting_notes",
+            "social_media_posts",
+            "task_prioritization",
+            "documentation",
+            "stakeholder_updates"
+          ]
+        },
+        {
+          "key": "cto",
+          "label": "CTO",
+          "tasks": [
+            "coding",
+            "code_review",
+            "research",
+            "writing_specs",
+            "documentation",
+            "writing_emails",
+            "meeting_notes",
+            "creating_presentations",
+            "task_prioritization",
+            "infrastructure_planning"
+          ]
+        },
+        {
+          "key": "founding_engineer",
+          "label": "Founding Engineer",
+          "tasks": [
+            "coding",
+            "debugging",
+            "code_review",
+            "writing_tests",
+            "documentation",
+            "research",
+            "writing_emails",
+            "meeting_notes",
+            "ui_design",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "founding_pm",
+          "label": "Founding PM",
+          "tasks": [
+            "writing_specs",
+            "research",
+            "user_interviews",
+            "creating_presentations",
+            "writing_emails",
+            "meeting_notes",
+            "data_analysis",
+            "task_prioritization",
+            "documentation",
+            "stakeholder_updates"
+          ]
+        },
+        {
+          "key": "indie_hacker",
+          "label": "Indie Hacker",
+          "tasks": [
+            "coding",
+            "writing_blog_posts",
+            "social_media_posts",
+            "research",
+            "copywriting",
+            "writing_emails",
+            "ui_design",
+            "image_generation",
+            "video_editing",
+            "task_prioritization"
+          ]
+        },
+        {
+          "key": "ops_founder",
+          "label": "Ops / Biz Co-Founder",
+          "tasks": [
+            "writing_emails",
+            "creating_presentations",
+            "research",
+            "data_analysis",
+            "meeting_notes",
+            "task_prioritization",
+            "documentation",
+            "social_media_posts",
+            "scheduling",
+            "stakeholder_updates"
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {"key": "coding", "label": "Coding"},
+    {"key": "debugging", "label": "Debugging"},
+    {"key": "code_review", "label": "Code review"},
+    {"key": "writing_tests", "label": "Writing tests"},
+    {"key": "test_automation", "label": "Test automation"},
+    {"key": "test_planning", "label": "Test planning"},
+    {"key": "regression_testing", "label": "Regression testing"},
+    {"key": "bug_reporting", "label": "Bug reporting"},
+    {"key": "refactoring", "label": "Refactoring"},
+    {"key": "scripting", "label": "Scripting / automation"},
+    {"key": "monitoring", "label": "Monitoring"},
+    {"key": "incident_response", "label": "Incident response"},
+    {"key": "infrastructure_planning", "label": "Infrastructure planning"},
+    {"key": "security_review", "label": "Security review"},
+    {"key": "model_training", "label": "Model training"},
+    {"key": "experiment_tracking", "label": "Experiment tracking"},
+    {"key": "ui_design", "label": "UI design"},
+    {"key": "user_interviews", "label": "User interviews"},
+    {"key": "writing_specs", "label": "Writing specs"},
+    {"key": "research", "label": "Research"},
+    {"key": "documentation", "label": "Documentation"},
+    {"key": "writing_emails", "label": "Writing emails"},
+    {"key": "meeting_notes", "label": "Meeting notes"},
+    {"key": "scheduling", "label": "Scheduling"},
+    {"key": "creating_presentations", "label": "Creating presentations"},
+    {"key": "stakeholder_updates", "label": "Stakeholder updates"},
+    {"key": "status_reporting", "label": "Status reporting"},
+    {"key": "task_prioritization", "label": "Task prioritization"},
+    {"key": "project_planning", "label": "Project planning"},
+    {"key": "risk_tracking", "label": "Risk tracking"},
+    {"key": "retro_facilitation", "label": "Retro facilitation"},
+    {"key": "writing_blog_posts", "label": "Writing blog posts"},
+    {"key": "copywriting", "label": "Copywriting"},
+    {"key": "social_media_posts", "label": "Social media posts"},
+    {"key": "image_generation", "label": "Image generation"},
+    {"key": "video_editing", "label": "Video editing"},
+    {"key": "audio_editing", "label": "Audio editing"},
+    {"key": "seo_research", "label": "SEO research"},
+    {"key": "ab_testing", "label": "A/B testing"},
+    {"key": "campaign_planning", "label": "Campaign planning"},
+    {"key": "data_analysis", "label": "Data analysis"},
+    {"key": "reporting", "label": "Reporting"},
+    {"key": "spreadsheet_modeling", "label": "Spreadsheet modeling"},
+    {"key": "forecasting", "label": "Forecasting"},
+    {"key": "policy_drafting", "label": "Policy drafting"},
+    {"key": "performance_review_writing", "label": "Performance review writing"},
+    {"key": "screening_resumes", "label": "Screening resumes"},
+    {"key": "writing_job_descriptions", "label": "Writing job descriptions"},
+    {"key": "interview_prep", "label": "Interview prep"},
+    {"key": "proposal_writing", "label": "Proposal writing"},
+    {"key": "call_summaries", "label": "Call summaries"},
+    {"key": "ticket_triage", "label": "Ticket triage"},
+    {"key": "contract_review", "label": "Contract review"},
+    {"key": "writing_essays", "label": "Writing essays"},
+    {"key": "studying", "label": "Studying"},
+    {"key": "note_taking", "label": "Note taking"},
+    {"key": "reading_summarization", "label": "Summarizing reading"}
+  ],
+  "priorities": [
+    {"key": "save_time", "label": "Save time"},
+    {"key": "improve_quality", "label": "Improve quality"},
+    {"key": "reduce_manual_work", "label": "Reduce manual work"},
+    {"key": "automation", "label": "Automation"},
+    {"key": "team_collaboration", "label": "Team collaboration"},
+    {"key": "better_creativity", "label": "Better creativity"},
+    {"key": "faster_coding", "label": "Faster coding"},
+    {"key": "better_productivity", "label": "Better productivity"}
+  ]
+}
